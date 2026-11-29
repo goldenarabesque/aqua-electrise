@@ -1,0 +1,104 @@
+@import 'tailwindcss';
+
+/* ─── Charte graphique Aqua Electrise ─────────────────────────────────── */
+@theme {
+  --color-noir: #07090f;
+  --color-carbone: #0e1220;
+  --color-acier: #2a3145;
+  --color-mineral: #3a4152;
+  --color-gris: #a7afc2;
+  --color-gris-clair: #c9cfdc;
+  --color-gris-fonce: #7c8599;
+  --color-blanc: #f4f6fa;
+  --color-aqua: #0532b1;
+  --color-aqua-clair: #6e93ff;
+  --color-jaune: #ffc400;
+  --color-ambre: #8f5a00;
+
+  --font-sans: var(--font-inter), system-ui, sans-serif;
+  --font-display: var(--font-poppins), var(--font-inter), system-ui, sans-serif;
+
+  --ease-chantier: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@layer base {
+  html {
+    scroll-padding-top: 88px;
+    background: var(--color-noir);
+    color-scheme: dark;
+    -webkit-text-size-adjust: 100%;
+  }
+  body {
+    min-height: 100svh;
+  }
+  ::selection {
+    background: var(--color-jaune);
+    color: var(--color-noir);
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-jaune);
+    outline-offset: 3px;
+  }
+}
+
+/* Texture béton (fond des sections « matière ») */
+.fond-beton {
+  background-color: var(--color-noir);
+  background-image:
+    linear-gradient(180deg, rgb(7 9 15 / 0.25) 0%, rgb(7 9 15 / 0.72) 70%, var(--color-noir) 100%),
+    url('/images/beton.jpg');
+  background-size: cover;
+  background-position: center;
+}
+.fond-beton-sombre {
+  background-color: #0b0e15;
+  background-image: linear-gradient(rgb(7 9 15 / 0.62), rgb(7 9 15 / 0.62)), url('/images/beton.jpg');
+  background-size: cover;
+  background-position: center;
+}
+
+/* Dégradés de la charte : toujours de la couleur vers le noir */
+.degrade-eau {
+  background: linear-gradient(180deg, #0532b1 0px, #0532b1 150px, #0a2680 300px, #07090f 560px);
+}
+.degrade-courant {
+  background: linear-gradient(180deg, #ffc400 0px, #ffba00 150px, #c98500 250px, #3d2400 380px, #07090f 560px);
+}
+.ligne-eau {
+  background: linear-gradient(90deg, #6e93ff 0%, #0532b1 35%, rgb(7 9 15 / 0) 100%);
+}
+.ligne-courant {
+  background: linear-gradient(90deg, #ffc400 0%, #f2a900 20%, #8f5a00 50%, rgb(7 9 15 / 0) 100%);
+}
+
+/* Texte en contour (titres monumentaux) */
+.texte-contour {
+  color: transparent;
+  -webkit-text-stroke: 2px var(--color-blanc);
+}
+
+/* Lenis (défilement fluide) */
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+.lenis.lenis-smooth [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+.lenis.lenis-stopped {
+  overflow: hidden;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

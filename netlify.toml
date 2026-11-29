@@ -1,0 +1,11 @@
+# Configuration Netlify (détectée automatiquement à l'import du dépôt GitHub)
+[build]
+  command = "npm run build"
+  publish = ".next"
+
+[build.environment]
+  NODE_VERSION = "22"
+  # Adresse publique du site (sitemap, liens de partage, données structurées)
+  NEXT_PUBLIC_SITE_URL = "https://aqua-electrise.fr"
+  # Netlify limite une requête à 6 Mo : plafond des pièces jointes d'une demande de devis
+  NEXT_PUBLIC_ENVOI_MAX_MO = "5.5"

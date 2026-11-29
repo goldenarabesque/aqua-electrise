@@ -1,0 +1,16 @@
+node_modules/
+.next/
+out/
+build/
+next-env.d.ts
+*.tsbuildinfo
+
+# Variables d'environnement (secrets)
+.env
+.env*.local
+
+# Demandes de devis enregistrées en local pendant le développement
+.data/
+
+.DS_Store
+npm-debug.log*
