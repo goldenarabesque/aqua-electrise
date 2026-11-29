@@ -45,7 +45,10 @@ le projet, humain ou Claude, sache où on en est. **À lire avant de modifier le
 - **Pièces jointes des devis** : photos allégées dans le navigateur (2000 px, JPEG), plafond 5,5 Mo par demande
   (Netlify limite une requête à 6 Mo).
 - **Ne rien inventer** : aucun avis, chiffre, certification, assurance ou chantier fictif. Les chantiers actuels sont des
-  **démos** (`demo: true`, exclus du sitemap). Les valeurs `[ENTRE CROCHETS]` sont à remplir avec de vraies informations.
+  **démos** (`demo: true`, badge « DÉMO », exclus du sitemap).
+- **Aucun emplacement « à compléter » affiché** (retirés le 29/11/2026) : une information inconnue reste vide et n'est pas
+  affichée (lieu, année, matériaux des chantiers, photos sans texte). Les sections « Assurance professionnelle » et
+  « Conception » des mentions légales ont été retirées en attendant de vraies informations.
 
 ## Ce qui est fait
 
@@ -64,7 +67,8 @@ le projet, humain ou Claude, sache où on en est. **À lire avant de modifier le
    « Dépannage 24h/24 » (slogan, hero, prestations, description) à aligner si besoin ; la fiche Google indique toujours lundi–vendredi 8 h–17 h.
 2. **Contenus réels** : photos de vrais chantiers (`public/chantiers/<slug>/` + `src/content/chantiers.ts`, passer `demo: false`),
    histoire de l'entreprise et qualifications (section « L'entreprise » de `src/app/page.tsx`), assurance décennale
-   (mentions légales), zone d'intervention, logo d'origine en haute définition (SVG).
+   (à rajouter dans les mentions légales : assureur, n° de contrat, zone couverte), zone d'intervention, logo d'origine
+   en haute définition (SVG).
 3. **Grille tarifaire** du simulateur (`src/content/tarifs.ts`, puis `validee: true`) : sans elle, le simulateur n'affiche aucun prix.
 
 ## Comment travailler (rappel)

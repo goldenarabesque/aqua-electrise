@@ -28,8 +28,9 @@ et **chaque mise en ligne coûte 15 crédits** sur les 300 du mois (voir « Cré
 - Répondre, commenter et écrire les messages de commit **en français**.
 - Le dépôt est **public** : n'y mettre aucune information privée en plus de celles déjà publiées sur le site.
 - Ne jamais committer de secrets : `.env.local`, clés API, mots de passe. Les variables de production sont dans Netlify.
-- Ne rien inventer : ni avis clients, ni chiffres, ni certifications, ni assurances, ni chantiers. Les valeurs
-  entre crochets `[COMME CECI]` sont des emplacements à remplir avec de vraies informations fournies par l'entreprise.
+- Ne rien inventer : ni avis clients, ni chiffres, ni certifications, ni assurances, ni chantiers.
+- **Aucun texte « à compléter » visible sur le site** (pas de `[À COMPLÉTER]`, `[PHOTO À FOURNIR]`, etc.) : tant qu'une
+  information réelle n'est pas fournie par l'entreprise, on laisse le champ vide et la page le masque.
 
 ## Crédits Netlify (offre Free : 300 crédits par mois)
 

@@ -10,7 +10,7 @@ export const metadata: Metadata = {
 export default function PolitiqueConfidentialite() {
   const e = entreprise;
   return (
-    <PageLegale titre="Politique de confidentialité" majLe="[DATE DE MISE EN LIGNE]">
+    <PageLegale titre="Politique de confidentialité" majLe="29 novembre 2026">
       <section>
         <h2>Responsable du traitement</h2>
         <p>

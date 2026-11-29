@@ -12,7 +12,7 @@ type Props = {
 
 /**
  * Photo grand format. Tant qu'aucune image n'est fournie (`src` vide),
- * affiche un emplacement texturé clairement marqué « photo à fournir ».
+ * affiche un simple fond texturé, sans texte.
  */
 export function Photo({ photo, className, sizes = '100vw', priorite, etiquette }: Props) {
   if (photo.src) {
@@ -27,10 +27,9 @@ export function Photo({ photo, className, sizes = '100vw', priorite, etiquette }
     <div
       role="img"
       data-theme="dark"
-      aria-label={`${photo.alt} (photo à fournir)`}
+      aria-label={photo.alt}
       className={cn('fond-beton-sombre relative flex items-center justify-center overflow-hidden border border-blanc/10', className)}
     >
-      <span className="px-4 text-center text-xs tracking-[0.14em] text-gris-fonce">[PHOTO À FOURNIR]</span>
       {etiquette && <EtiquettePhoto texte={etiquette} />}
     </div>
   );
