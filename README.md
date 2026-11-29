@@ -80,7 +80,7 @@ SIREN / SIRET, RCS, TVA, adresse du siège (33 rue de la Minoterie, Annecy-le-Vi
 - [ ] Nom du concepteur du site et date de mise en ligne — pages légales
 - [ ] `NEXT_PUBLIC_SITE_URL` : déjà réglé sur `https://aqua-electrise.fr` dans `netlify.toml`
 - [ ] Canal de réception des devis (voir § 5)
-- [ ] Horaires : la fiche Google indique lun.–ven. 8 h–17 h, le site annonce « Dépannage 24h/24 » — à harmoniser
+- [x] Horaires : le site annonce « Joignable 24h/24, 7j/7 » (décision du client) ; fiche Google à aligner
 
 Aucun avis client, chiffre, certification ou assurance n'a été inventé.
 

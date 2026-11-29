@@ -71,7 +71,7 @@ export default async function PageExpertise({ params }: Params) {
             <p className={styles.etiquette}>Intervention</p>
             <h2 className={styles.titreMonumental}>Un besoin en {e.titre.toLowerCase()} ?</h2>
             <p className="max-w-md text-[17px] leading-relaxed text-gris-clair">
-              Décrivez votre chantier ou estimez-le en ligne. Pour une urgence, {entreprise.disponibilite.toLowerCase()}.
+              Décrivez votre chantier ou estimez-le en ligne. Pour une urgence : {entreprise.disponibilite.toLowerCase()}.
             </p>
             <div className="flex flex-wrap gap-3">
               <Link href={`/devis?metier=${e.slug}`} className={styles.boutonPlein}>

@@ -42,7 +42,7 @@ export const entreprise = {
   email: 'kocak.electrique@gmail.com',
 
   slogan: 'Neuf · Rénovation · Entretien · Dépannage 24/24 · Éclairage',
-  disponibilite: 'Dépannage 24h/24, 7j/7',
+  disponibilite: 'Joignable 24h/24, 7j/7',
 
   /** Hébergeur du site (mentions légales obligatoires). Adresse issue du contrat Netlify : à revérifier à la mise en ligne. */
   hebergeur: {
