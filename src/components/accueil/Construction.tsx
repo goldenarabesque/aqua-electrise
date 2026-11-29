@@ -62,7 +62,7 @@ export function Construction() {
 
   if (mode !== '3d') {
     return (
-      <section id="construction" aria-labelledby="titre-construction" className={styles.section}>
+      <section id="construction" data-theme="dark" aria-labelledby="titre-construction" className={cn(styles.section, 'bg-noir text-blanc')}>
         <div className={cn(styles.conteneur, 'grid gap-12 lg:grid-cols-[minmax(0,1fr)_minmax(0,2fr)]')}>
           <ListePhases phase={7} titreId="titre-construction" />
           <figure className="fond-beton-sombre m-0 flex flex-col gap-6 border border-blanc/10 p-6 sm:p-10">
@@ -77,7 +77,7 @@ export function Construction() {
   }
 
   return (
-    <section id="construction" ref={section} aria-labelledby="titre-construction" className="relative h-[700svh]">
+    <section id="construction" data-theme="dark" ref={section} aria-labelledby="titre-construction" className="relative h-[700svh] bg-noir text-blanc">
       <div className="sticky top-0 h-[100svh] overflow-hidden">
         <div className="absolute inset-0">
           <ChantierScene progression={progression} actif={visible} />

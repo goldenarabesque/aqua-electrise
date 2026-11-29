@@ -201,7 +201,7 @@ export function FormulaireDevis() {
     );
 
   return (
-    <form noValidate onSubmit={soumettre} className="relative flex flex-col gap-8 bg-blanc p-6 text-noir [color-scheme:light] sm:p-10">
+    <form noValidate onSubmit={soumettre} data-theme="dark" className="carte-formulaire relative flex flex-col gap-8 bg-blanc p-6 text-noir [color-scheme:light] sm:p-10">
       <ol className="grid grid-cols-3 gap-2 text-[11px] font-semibold uppercase tracking-[0.12em] sm:text-xs">
         {etapesDevis.map((e, i) => (
           <li

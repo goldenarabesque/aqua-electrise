@@ -10,7 +10,7 @@ export const styles = {
   titreMonumental:
     'font-display text-[clamp(2.4rem,5.4vw,4rem)] font-extrabold uppercase leading-[0.95] tracking-[-0.035em]',
   boutonPlein:
-    'inline-flex min-h-[52px] items-center justify-center gap-2 rounded-[2px] bg-blanc px-6 text-[15px] font-semibold text-noir transition-colors hover:bg-white',
+    'inline-flex min-h-[52px] items-center justify-center gap-2 rounded-[2px] bg-blanc px-6 text-[15px] font-semibold text-noir transition-opacity hover:opacity-90',
   boutonContour:
     'inline-flex min-h-[52px] items-center justify-center gap-2 rounded-[2px] border border-blanc/40 px-6 text-[15px] font-semibold text-blanc transition-colors hover:border-blanc',
   lienFleche: 'inline-flex items-center gap-2 text-sm font-semibold text-aqua-clair hover:text-blanc',

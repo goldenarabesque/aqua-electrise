@@ -145,7 +145,17 @@ Le guide pas à pas (GitHub → Netlify → domaine OVH) est dans **`MISE-EN-LIG
 
 ---
 
-## 9. Accessibilité, performances, RGPD
+## 9. Thème clair / sombre
+
+- **Automatique par défaut** : le site suit le réglage de l'appareil (`prefers-color-scheme`), et change tout seul si le téléphone passe en mode sombre le soir.
+- Le visiteur peut choisir **Auto / Clair / Sombre** : bouton dans l'en-tête, et sélecteur détaillé dans le menu mobile. Le choix est mémorisé dans son navigateur (`localStorage`, clé `ae-theme`).
+- Un petit script dans `<head>` (`src/lib/theme.ts`) pose le thème avant l'affichage : aucun flash.
+- Les couleurs des deux thèmes sont dans `src/app/globals.css` (`[data-theme='dark']` / `[data-theme='light']`). Un élément peut garder l'ambiance sombre avec `data-theme="dark"` : c'est le cas de la scène 3D, du pied de page, de l'avant/après et des emplacements photo.
+- `text-encre` / `bg-papier` : couleurs fixes, pour le texte sur fond jaune ou les éléments qui ne doivent pas s'inverser.
+
+---
+
+## 10. Accessibilité, performances, RGPD
 
 - Navigation clavier complète, lien d'évitement, focus visibles, `aria-pressed` / `aria-current`, messages d'erreur reliés aux champs.
 - Animations désactivées avec « mouvement réduit » (Lenis, GSAP, 3D).

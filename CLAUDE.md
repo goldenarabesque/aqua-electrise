@@ -1,15 +1,20 @@
 # Consignes pour Claude — site Aqua Electrise
 
 Site vitrine de **AQUA KOCAK ELECTRISE** (nom commercial *Aqua Electrise*), plombier et électricien à Annecy.
-Design, DA et charte : Hasan (web maker). Mise en ligne : Netlify, à chaque push sur `main`.
+Design, DA et charte : Hasan (web maker). Collaborateur : Ramo (`Ramoow`).
+Mise en ligne : Netlify publie automatiquement **chaque push sur `main`** sur https://aqua-electrise.fr (2 à 4 min).
 
 ## Règles de travail (obligatoires)
 
-- **Ne jamais pousser sur `main`.** Toujours créer une branche (`modif/<sujet-court>`), committer dessus,
-  puis ouvrir une **Pull Request** vers `main`. Hasan relit et fusionne : c'est cette fusion qui met le site en ligne.
-  (Sur l'offre gratuite de Netlify, un push sur `main` par quelqu'un d'autre que Hasan est bloqué.)
+- **Tout push sur `main` part en ligne.** Avant de pousser : `npm run typecheck` et `npm test` doivent passer,
+  et le site doit s'afficher correctement en local (`npm run dev`).
+- **Toujours récupérer le travail de l'autre avant de commencer** (`git pull`, ou « Pull origin » dans GitHub Desktop),
+  pour ne pas écraser ses modifications.
+- Pour un changement important ou risqué (refonte de page, scène 3D, formulaire) : travailler sur une branche
+  (`modif/<sujet-court>`) et ouvrir une **Pull Request**, pour que l'autre puisse relire avant la mise en ligne.
+- Ne jamais réécrire l'historique de `main` (pas de `git push --force`).
 - Répondre, commenter et écrire les messages de commit **en français**.
-- Avant chaque Pull Request : `npm run typecheck` et `npm test` doivent passer.
+- Le dépôt est **public** : n'y mettre aucune information privée en plus de celles déjà publiées sur le site.
 - Ne jamais committer de secrets : `.env.local`, clés API, mots de passe. Les variables de production sont dans Netlify.
 - Ne rien inventer : ni avis clients, ni chiffres, ni certifications, ni assurances, ni chantiers. Les valeurs
   entre crochets `[COMME CECI]` sont des emplacements à remplir avec de vraies informations fournies par l'entreprise.

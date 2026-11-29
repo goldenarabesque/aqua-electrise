@@ -27,6 +27,7 @@ export function AvantApres({ avant, apres, className }: { avant: TypePhoto; apre
     <div className={cn('flex flex-col gap-5', className)}>
       <div
         ref={zone}
+        data-theme="dark"
         className="relative h-[clamp(320px,48vw,560px)] cursor-ew-resize touch-pan-y select-none overflow-hidden border border-blanc/10"
         onPointerDown={debut}
         onPointerMove={(e) => glisse.current && deplacer(e.clientX)}

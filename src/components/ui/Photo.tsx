@@ -26,6 +26,7 @@ export function Photo({ photo, className, sizes = '100vw', priorite, etiquette }
   return (
     <div
       role="img"
+      data-theme="dark"
       aria-label={`${photo.alt} (photo à fournir)`}
       className={cn('fond-beton-sombre relative flex items-center justify-center overflow-hidden border border-blanc/10', className)}
     >
@@ -59,7 +60,7 @@ export function EtiquetteCategorie({ categorie, libelle }: { categorie: 'plomber
     <span
       className={cn(
         'rounded-[2px] px-2 py-1 text-[11px] font-semibold uppercase tracking-[0.12em]',
-        categorie === 'plomberie' ? 'bg-aqua text-white' : 'bg-jaune text-noir',
+        categorie === 'plomberie' ? 'bg-aqua text-white' : 'bg-jaune text-encre',
       )}
     >
       {libelle}

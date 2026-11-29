@@ -165,7 +165,7 @@ export function Estimateur() {
                 {formaterEuros(resultat.min)} – {formaterEuros(resultat.max)}
               </p>
               {resultat.demo && (
-                <p className="bg-jaune px-3 py-2 text-xs font-semibold tracking-[0.08em] text-noir">
+                <p className="bg-jaune px-3 py-2 text-xs font-semibold tracking-[0.08em] text-encre">
                   {grille.libelle} — ne pas utiliser en production
                 </p>
               )}

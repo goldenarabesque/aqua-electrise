@@ -40,10 +40,10 @@ export default async function PageExpertise({ params }: Params) {
     <>
       <section className={cn(eau ? 'degrade-eau' : 'degrade-courant', 'pb-16 pt-36 sm:pt-40')}>
         <div className={cn(styles.conteneur, 'flex flex-col gap-10')}>
-          <nav aria-label="Fil d’Ariane" className={cn('text-xs uppercase tracking-[0.16em]', eau ? 'text-white/80' : 'text-noir/75')}>
+          <nav aria-label="Fil d’Ariane" className={cn('text-xs uppercase tracking-[0.16em]', eau ? 'text-white/80' : 'text-encre/75')}>
             <Link href="/" className="hover:underline">Accueil</Link> / <span aria-current="page">{e.titre}</span>
           </nav>
-          <div className={cn('flex flex-wrap items-end justify-between gap-8', eau ? 'text-white' : 'text-noir')}>
+          <div className={cn('flex flex-wrap items-end justify-between gap-8', eau ? 'text-white' : 'text-encre')}>
             <h1 className="font-display text-[clamp(3.5rem,10vw,8.5rem)] font-extrabold uppercase leading-[0.88] tracking-[-0.045em]">
               {e.accroche}
             </h1>

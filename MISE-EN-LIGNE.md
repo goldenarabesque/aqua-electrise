@@ -11,9 +11,9 @@
 | **L'associé** (propriétaire du domaine) | Partie 3 : ajoute les lignes DNS chez OVH | 10 min |
 | Les deux | Partie 4 : e-mails des devis · Partie 5 : vérifications | 20 min |
 
-> **Pourquoi Hasan crée le compte Netlify ?** Sur l'offre gratuite, avec un dépôt GitHub privé, Netlify ne construit le site
-> que pour les modifications poussées par le propriétaire du compte Netlify. Comme c'est Hasan qui fait évoluer le site,
-> c'est son compte qui doit être relié. L'associé garde la main sur le domaine (OVH), et peut être invité sur le dépôt GitHub.
+> **Dépôt public, compte Netlify de Hasan.** Le dépôt `goldenarabesque/aqua-electrise` est **public** : sur l'offre gratuite
+> de Netlify, les envois de tous les collaborateurs (Hasan et Ramo) sont alors mis en ligne. Avec un dépôt privé, seuls les
+> envois du propriétaire du compte Netlify le seraient. L'associé garde la main sur le domaine (OVH).
 
 ---
 
@@ -28,8 +28,9 @@
    - License : None → **Create repository**
 4. Vérifier la liste des fichiers : **il ne doit y avoir ni `node_modules`, ni `.next`, ni `.data`, ni `.env.local`**
    (ils sont exclus automatiquement par `.gitignore`). `package-lock.json` doit, lui, être présent.
-5. **Publish repository** → laisser **« Keep this code private »** coché → **Publish**.
-6. (Facultatif) Inviter l'associé à voir le code : sur github.com, dépôt → **Settings → Collaborators → Add people**.
+5. **Publish repository** → **Publish**.
+6. Rendre le dépôt **public** : github.com → dépôt → **Settings → General → Danger Zone → Change visibility → Public**.
+7. Inviter l'associé : **Settings → Collaborators → Add people** → son pseudo GitHub. Il pourra alors modifier et mettre en ligne.
 
 Équivalent en ligne de commande :
 
@@ -51,7 +52,7 @@ git push -u origin main
 3. Netlify lit `netlify.toml` : commande `npm run build`, Node 22, adresse du site et plafond des pièces jointes
    sont déjà réglés. **Ne rien changer** → **Deploy**.
 4. Après 2 à 4 minutes, le site est en ligne sur une adresse provisoire (`quelque-chose.netlify.app`).
-   **Project configuration → Change project name** → `aqua-electrise` : l'adresse devient **aqua-electrise.netlify.app**.
+   Adresse retenue : **aqua-electrise-annecy.netlify.app** (`aqua-electrise.netlify.app` était déjà pris).
 5. **Domain management → Add a domain** → saisir `aqua-electrise.fr` → **Verify** → **Add domain**.
    Netlify ajoute aussi `www.aqua-electrise.fr` et propose de gérer les DNS : **refuser**, les DNS restent chez OVH (Partie 3).
    Netlify affiche alors « Awaiting External DNS » : c'est normal tant que la Partie 3 n'est pas faite.
@@ -65,14 +66,14 @@ Espace client OVH → **Web Cloud → Noms de domaine → aqua-electrise.fr → 
 1. **Ligne du domaine nu** (sous-domaine vide) de type **A** : la **modifier** pour mettre la cible **`75.2.60.5`**
    (adresse du répartiteur de Netlify). Supprimer toute autre ligne **A** ou **AAAA** du domaine nu.
 2. **Ligne `www`** de type **A** (cible `213.186.33.5`, la page d'attente OVH) : la **supprimer**, puis
-   **Ajouter une entrée → CNAME** : sous-domaine `www`, cible `aqua-electrise.netlify.app.`
-   (vérifier dans le récapitulatif que la cible est exactement `aqua-electrise.netlify.app.`, avec le point final).
+   **Ajouter une entrée → CNAME** : sous-domaine `www`, cible `aqua-electrise-annecy.netlify.app.`
+   (vérifier dans le récapitulatif que la cible est exactement `aqua-electrise-annecy.netlify.app.`, avec le point final).
 3. **Ne pas toucher** aux lignes **MX**, **TXT** (SPF) et autres : elles servent aux e-mails.
 
 | Type | Sous-domaine | Cible |
 | --- | --- | --- |
 | A | *(vide)* | `75.2.60.5` |
-| CNAME | `www` | `aqua-electrise.netlify.app.` |
+| CNAME | `www` | `aqua-electrise-annecy.netlify.app.` |
 
 Ensuite : la prise en compte prend de quelques minutes à quelques heures. Dans Netlify (**Domain management**), les deux
 domaines passent au vert et **le HTTPS (cadenas) est activé automatiquement**. Si le certificat tarde, cliquer sur

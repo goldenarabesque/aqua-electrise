@@ -14,11 +14,67 @@
   --color-aqua-clair: #6e93ff;
   --color-jaune: #ffc400;
   --color-ambre: #8f5a00;
+  /* Couleurs fixes, identiques dans les deux thèmes (texte sur jaune, cartes blanches) */
+  --color-encre: #07090f;
+  --color-papier: #f4f6fa;
 
   --font-sans: var(--font-inter), system-ui, sans-serif;
   --font-display: var(--font-poppins), var(--font-inter), system-ui, sans-serif;
 
   --ease-chantier: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* ─── Thème clair / sombre ───────────────────────────────────────────────
+   Le thème est posé sur <html data-theme="dark|light"> par le script de src/lib/theme.ts.
+   Un élément peut forcer l'un ou l'autre pour son contenu : data-theme="dark" (scène 3D, pied de page…). */
+[data-theme='dark'] {
+  --color-noir: #07090f;
+  --color-carbone: #0e1220;
+  --color-acier: #2a3145;
+  --color-mineral: #3a4152;
+  --color-gris: #a7afc2;
+  --color-gris-clair: #c9cfdc;
+  --color-gris-fonce: #7c8599;
+  --color-blanc: #f4f6fa;
+  --color-aqua-clair: #6e93ff;
+  --texte-jaune: #ffc400;
+}
+[data-theme='light'] {
+  --color-noir: #f3f5f9;
+  --color-carbone: #e6e9f0;
+  --color-acier: #c3c9d6;
+  --color-mineral: #b1b8c6;
+  --color-gris: #4a5366;
+  --color-gris-clair: #2b3344;
+  --color-gris-fonce: #5f687c;
+  --color-blanc: #0b0e15;
+  --color-aqua-clair: #1d4ed8;
+  --texte-jaune: #8a5a00;
+}
+html[data-theme='dark'] {
+  color-scheme: dark;
+}
+html[data-theme='light'] {
+  color-scheme: light;
+}
+/* Le jaune reste jaune en fond ; en texte sur fond clair, il passe en ambre lisible */
+.text-jaune {
+  color: var(--texte-jaune, #ffc400);
+}
+/* Formulaire de devis : carte blanche ; en thème clair, un liseré la détache du fond */
+[data-theme='light'] .carte-formulaire {
+  background-color: #ffffff;
+  box-shadow: 0 0 0 1px #c3c9d6, 0 18px 40px -24px rgb(11 14 21 / 0.25);
+}
+/* Logo : version blanche en thème sombre, version bleue en thème clair */
+.logo-clair {
+  display: none;
+}
+[data-theme='light'] .logo-clair {
+  display: block;
+}
+[data-theme='light'] .logo-sombre {
+  display: none;
 }
 
 @layer base {
@@ -50,6 +106,11 @@
   background-size: cover;
   background-position: center;
 }
+[data-theme='light'] .fond-beton {
+  background-image:
+    linear-gradient(180deg, rgb(243 245 249 / 0.82) 0%, rgb(243 245 249 / 0.94) 70%, var(--color-noir) 100%),
+    url('/images/beton.jpg');
+}
 .fond-beton-sombre {
   background-color: #0b0e15;
   background-image: linear-gradient(rgb(7 9 15 / 0.62), rgb(7 9 15 / 0.62)), url('/images/beton.jpg');
@@ -69,6 +130,13 @@
 }
 .ligne-courant {
   background: linear-gradient(90deg, #ffc400 0%, #f2a900 20%, #8f5a00 50%, rgb(7 9 15 / 0) 100%);
+}
+
+[data-theme='light'] .degrade-eau {
+  background: linear-gradient(180deg, #0532b1 0px, #0532b1 140px, #1e47c4 210px, #dfe6fb 330px, var(--color-noir) 440px);
+}
+[data-theme='light'] .degrade-courant {
+  background: linear-gradient(180deg, #ffc400 0px, #ffba00 140px, #ffd75e 210px, #fff3cc 330px, var(--color-noir) 440px);
 }
 
 /* Texte en contour (titres monumentaux) */

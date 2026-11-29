@@ -7,6 +7,7 @@ import { Footer } from '@/components/layout/Footer';
 import { SmoothScroll } from '@/components/layout/SmoothScroll';
 import { JsonLd } from '@/components/seo/JsonLd';
 import { entreprise, siteUrl } from '@/content/entreprise';
+import { COULEUR_BARRE, scriptTheme } from '@/lib/theme';
 
 // Polices auto-hébergées par Next (aucune requête vers Google côté visiteur : RGPD)
 const inter = Inter({ subsets: ['latin'], variable: '--font-inter', display: 'swap' });
@@ -35,17 +36,24 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: '#07090f',
-  colorScheme: 'dark',
+  themeColor: [
+    { media: '(prefers-color-scheme: light)', color: COULEUR_BARRE.light },
+    { media: '(prefers-color-scheme: dark)', color: COULEUR_BARRE.dark },
+  ],
+  colorScheme: 'dark light',
 };
 
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
-    <html lang="fr" className={`${inter.variable} ${poppins.variable}`}>
+    <html lang="fr" className={`${inter.variable} ${poppins.variable}`} data-theme="dark" suppressHydrationWarning>
+      <head>
+        {/* Pose le thème (clair, sombre ou automatique) avant l'affichage : aucun flash */}
+        <script dangerouslySetInnerHTML={{ __html: scriptTheme }} />
+      </head>
       <body className="bg-noir font-sans text-blanc antialiased">
         <a
           href="#contenu"
-          className="sr-only z-[100] bg-jaune px-4 py-3 font-semibold text-noir focus:not-sr-only focus:fixed focus:left-4 focus:top-4"
+          className="sr-only z-[100] bg-jaune px-4 py-3 font-semibold text-encre focus:not-sr-only focus:fixed focus:left-4 focus:top-4"
         >
           Aller au contenu
         </a>

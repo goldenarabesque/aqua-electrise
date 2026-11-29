@@ -26,7 +26,7 @@ export function Interrupteur() {
               onClick={() => setSlug(x.slug)}
               className={cn(
                 'min-h-12 rounded-[1px] px-7 text-sm font-semibold uppercase tracking-[0.12em] transition-colors',
-                actif ? (x.teinte === 'eau' ? 'bg-aqua text-white' : 'bg-jaune text-noir') : 'text-gris-clair hover:text-blanc',
+                actif ? (x.teinte === 'eau' ? 'bg-aqua text-white' : 'bg-jaune text-encre') : 'text-gris-clair hover:text-blanc',
               )}
             >
               {x.teinte === 'eau' ? 'Eau' : 'Courant'}
@@ -36,7 +36,7 @@ export function Interrupteur() {
       </div>
 
       <div className={cn('flex flex-col gap-12 px-6 pb-8 pt-12 sm:px-12 sm:pb-12 sm:pt-14', eau ? 'degrade-eau' : 'degrade-courant')}>
-        <div className={cn('flex flex-wrap items-end justify-between gap-6', eau ? 'text-white' : 'text-noir')}>
+        <div className={cn('flex flex-wrap items-end justify-between gap-6', eau ? 'text-white' : 'text-encre')}>
           <p className="font-display text-[clamp(3.5rem,8vw,6rem)] font-extrabold uppercase leading-[0.9] tracking-[-0.04em]">
             {e.accroche}
           </p>

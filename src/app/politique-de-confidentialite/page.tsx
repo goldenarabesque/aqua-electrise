@@ -80,7 +80,8 @@ export default function PolitiqueConfidentialite() {
         <h2>Cookies et mesure d’audience</h2>
         <p>
           Ce site ne dépose aucun cookie publicitaire ni de mesure d’audience. Les polices de caractères sont hébergées sur le site lui-même :
-          aucune donnée n’est envoyée à un service tiers pendant votre visite. Si un outil de mesure d’audience est ajouté plus tard, cette
+          aucune donnée n’est envoyée à un service tiers pendant votre visite. Si vous choisissez un thème (clair ou sombre), ce choix est
+          seulement mémorisé dans votre navigateur (stockage local) pour vos prochaines visites : il ne nous est jamais transmis. Si un outil de mesure d’audience est ajouté plus tard, cette
           page et le recueil de votre consentement seront mis à jour.
         </p>
       </section>

@@ -7,6 +7,7 @@ import { useEffect, useState } from 'react';
 import { libelleAppel, lienTelephone } from '@/content/entreprise';
 import { cn, styles } from '@/lib/styles';
 import { IconeFermer, IconeMenu } from '@/components/ui/Icones';
+import { BoutonTheme, SelecteurTheme, useTheme } from '@/components/layout/ChoixTheme';
 
 const liens = [
   { href: '/expertises/plomberie', libelle: 'Plomberie' },
@@ -20,6 +21,7 @@ export function Header() {
   const chemin = usePathname();
   const [ouvert, setOuvert] = useState(false);
   const [defile, setDefile] = useState(false);
+  const theme = useTheme();
 
   useEffect(() => setOuvert(false), [chemin]);
 
@@ -46,7 +48,8 @@ export function Header() {
     >
       <div className={cn(styles.conteneur, 'flex h-[72px] items-center justify-between gap-6')}>
         <Link href="/" className="flex items-center gap-3" aria-label="Aqua Electrise — accueil">
-          <Image src="/logo/symbole-blanc.png" alt="" width={62} height={35} priority className="h-8 w-auto" />
+          <Image src="/logo/symbole-blanc.png" alt="" width={62} height={35} priority className="logo-sombre h-8 w-auto" />
+          <Image src="/logo/symbole-bleu.png" alt="" width={62} height={35} priority className="logo-clair h-8 w-auto" />
           <span className="font-display text-[15px] font-bold tracking-[0.08em]">AQUA ELECTRISE</span>
         </Link>
 
@@ -67,6 +70,7 @@ export function Header() {
         </nav>
 
         <div className="flex items-center gap-2">
+          <BoutonTheme {...theme} />
           <Link
             href="/devis"
             className="hidden min-h-[44px] items-center rounded-[2px] bg-blanc px-4 text-xs font-semibold uppercase tracking-[0.14em] text-noir sm:inline-flex"
@@ -106,6 +110,7 @@ export function Header() {
           <a href={lienTelephone()} className={cn(styles.boutonPlein, 'mt-6')}>
             {libelleAppel()}
           </a>
+          <SelecteurTheme {...theme} />
         </nav>
       </div>
     </header>

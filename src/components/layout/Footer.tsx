@@ -6,7 +6,7 @@ import { cn, styles } from '@/lib/styles';
 export function Footer() {
   const annee = new Date().getFullYear();
   return (
-    <footer className="fond-beton-sombre border-t border-blanc/10">
+    <footer data-theme="dark" className="fond-beton-sombre border-t border-blanc/10 text-blanc">
       <div className={cn(styles.conteneur, 'flex flex-col gap-14 pb-8 pt-16 sm:pt-20')}>
         <div className="flex flex-wrap justify-between gap-10">
           <div className="flex max-w-sm flex-col gap-4">
