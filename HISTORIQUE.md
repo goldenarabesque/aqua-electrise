@@ -18,7 +18,7 @@ le projet, humain ou Claude, sache où on en est. **À lire avant de modifier le
 | Site en ligne | https://aqua-electrise.fr | `www` redirige vers le domaine nu ; HTTPS Let's Encrypt automatique, HTTPS forcé |
 | Code | github.com/goldenarabesque/aqua-electrise | dépôt **public**, branche `main` |
 | Hébergement | Netlify (compte de Hasan, offre Free) | app `aqua-electrise-annecy` → aqua-electrise-annecy.netlify.app ; **chaque push sur `main` est publié** (15 crédits sur 300 par mois) |
-| Domaine | OVH (compte de Ramo) | zone DNS : `@ A 75.2.60.5`, `www CNAME aqua-electrise-annecy.netlify.app.`, MX OVH (1, 5, 100), SPF OVH |
+| Domaine | OVH (compte de Ramo) | zone DNS : `@ A 75.2.60.5`, `www CNAME aqua-electrise-annecy.netlify.app.`, MX OVH (1, 5, 100), SPF OVH, **aucun AAAA** |
 | Avis clients | Fiche Google « Aqua Electrise » | aucun avis stocké sur le site ; boutons vers Google (liens dans `src/content/entreprise.ts`) |
 | Demandes de devis | Gmail de l'entreprise | envoi SMTP depuis kocak.electrique@gmail.com vers lui-même ; mot de passe d'application dans les variables Netlify |
 
@@ -30,6 +30,10 @@ le projet, humain ou Claude, sache où on en est. **À lire avant de modifier le
   d'envois pendant le remplissage du site, badge à retirer, ou moins de 60 crédits restants avant la fin du mois.
 - **Dépôt public** : sur Netlify Free, un dépôt privé ne publie que les envois du propriétaire du compte. Public, les envois
   de Hasan et de Ramo sont tous publiés. Aucun secret n'est dans le code : les clés sont dans les variables Netlify.
+- **Aucun enregistrement AAAA (IPv6) dans la zone OVH** : l'AAAA créé par défaut par OVH (`2001:41d0:301::29`) envoyait
+  les visiteurs en IPv6 (iPhone en 4G, nombreuses box) vers la page « Site en construction » d'OVH, avec une alerte de
+  certificat (« valide uniquement pour cluster129.hosting.ovh.net »). Supprimé le 29/11/2026. Ne jamais en rajouter ; si
+  OVH réinitialise la zone, le supprimer de nouveau.
 - **Badge « Powered by Netlify »** en bas à droite : imposé sur l'offre gratuite (retirable seulement en payant). Ne pas
   le masquer par du code.
 - **Avis via Google** : pas de système d'avis interne (ni base de données, ni modération). « Laisser un avis » ouvre la

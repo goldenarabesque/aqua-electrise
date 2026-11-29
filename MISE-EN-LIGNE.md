@@ -64,7 +64,8 @@ git push -u origin main
 Espace client OVH → **Web Cloud → Noms de domaine → aqua-electrise.fr → onglet « Zone DNS »**.
 
 1. **Ligne du domaine nu** (sous-domaine vide) de type **A** : la **modifier** pour mettre la cible **`75.2.60.5`**
-   (adresse du répartiteur de Netlify). Supprimer toute autre ligne **A** ou **AAAA** du domaine nu.
+   (adresse du répartiteur de Netlify). Supprimer toute autre ligne **A** et **surtout la ligne AAAA** créée par OVH :
+   sinon les visiteurs en IPv6 tombent sur la page « Site en construction » d'OVH avec une alerte de sécurité.
 2. **Ligne `www`** de type **A** (cible `213.186.33.5`, la page d'attente OVH) : la **supprimer**, puis
    **Ajouter une entrée → CNAME** : sous-domaine `www`, cible `aqua-electrise-annecy.netlify.app.`
    (vérifier dans le récapitulatif que la cible est exactement `aqua-electrise-annecy.netlify.app.`, avec le point final).
