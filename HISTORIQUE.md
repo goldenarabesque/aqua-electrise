@@ -9,7 +9,7 @@ le projet, humain ou Claude, sache où on en est. **À lire avant de modifier le
 | --- | --- |
 | **M. Kocak** | Dirigeant d'AQUA KOCAK ELECTRISE (plombier-électricien, Annecy). Reçoit les demandes de devis sur kocak.electrique@gmail.com. |
 | **Hasan** (`goldenarabesque`) | Web maker : design, DA, charte, développement. Propriétaire du dépôt GitHub et du compte Netlify. |
-| **Ramo** (`Ramoow`) | Collaborateur : propriétaire du domaine chez OVH, peut modifier et mettre en ligne le site. |
+| **Ramo** (`Ramoow`) | Collaborateur : propriétaire du domaine chez OVH, modifie et met en ligne le site lui-même. **N'a pas besoin de Netlify** (voir `CLAUDE.md`). |
 
 ## Où vit le site
 
