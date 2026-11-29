@@ -68,7 +68,7 @@ SIREN / SIRET, RCS, TVA, adresse du siège (33 rue de la Minoterie, Annecy-le-Vi
 
 À fournir par l'entreprise :
 
-- [ ] **Téléphone** (`telephone` + `telephoneInternational` au format `+336…`) et **e-mail** — `entreprise.ts`
+- [x] **Téléphone** (07 52 62 27 52) et **e-mail** (kocak.electrique@gmail.com) — `entreprise.ts`
 - [ ] **Zone d'intervention** et codes postaux couverts — `entreprise.ts`
 - [ ] **Logo d'origine** en haute définition (SVG idéalement) — l'actuel est détouré depuis une capture
 - [ ] **Photos** : à placer dans `public/chantiers/<slug>/` puis renseigner `src` dans `chantiers.ts`
@@ -80,7 +80,7 @@ SIREN / SIRET, RCS, TVA, adresse du siège (33 rue de la Minoterie, Annecy-le-Vi
 - [ ] Nom du concepteur du site et date de mise en ligne — pages légales
 - [ ] `NEXT_PUBLIC_SITE_URL` : déjà réglé sur `https://aqua-electrise.fr` dans `netlify.toml`
 - [ ] Canal de réception des devis (voir § 5)
-- [ ] Téléphone et horaires : la fiche Google indique le 07 52 62 27 52 et lun.–ven. 8 h–17 h ; le site annonce « Dépannage 24h/24 » — à harmoniser
+- [ ] Horaires : la fiche Google indique lun.–ven. 8 h–17 h, le site annonce « Dépannage 24h/24 » — à harmoniser
 
 Aucun avis client, chiffre, certification ou assurance n'a été inventé.
 

@@ -36,10 +36,10 @@ export const entreprise = {
   /** Codes postaux couverts par l'estimateur (vide = pas de contrôle de zone). À CONFIRMER. */
   codesPostauxZone: [] as string[],
 
-  telephone: '[VOTRE NUMÉRO]',
+  telephone: '07 52 62 27 52',
   /** Format international pour les liens « tel: » (ex. +33612345678). */
-  telephoneInternational: '',
-  email: '[VOTRE E-MAIL]',
+  telephoneInternational: '+33752622752',
+  email: 'kocak.electrique@gmail.com',
 
   slogan: 'Neuf · Rénovation · Entretien · Dépannage 24/24 · Éclairage',
   disponibilite: 'Dépannage 24h/24, 7j/7',
