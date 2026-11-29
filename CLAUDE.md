@@ -6,6 +6,14 @@ Design, DA et charte : Hasan (web maker). Collaborateur : Ramo (`Ramoow`).
 Mise en ligne : Netlify publie automatiquement **chaque push sur `main`** sur https://aqua-electrise.fr (2 à 4 min),
 et **chaque mise en ligne coûte 15 crédits** sur les 300 du mois (voir « Crédits Netlify » plus bas).
 
+> **Ramo n'a pas besoin d'accès à Netlify.** Le dépôt est public : chaque push sur `main`, de Hasan comme de Ramo,
+> est publié automatiquement. Netlify reste sur le compte de Hasan, à qui il faut s'adresser **seulement** pour :
+> - un envoi qui n'apparaît pas en ligne 5 minutes après le push (build en échec : le site reste sur la version
+>   précédente et un échec ne coûte aucun crédit). Chercher d'abord l'erreur en local avec `npm run build`, corriger, renvoyer ;
+> - changer une variable de production (mot de passe Gmail, etc.) ;
+> - revenir en urgence à une version précédente ;
+> - suivre les crédits.
+
 ## Règles de travail (obligatoires)
 
 - **Tout push sur `main` part en ligne.** Avant de pousser : `npm run typecheck` et `npm test` doivent passer,
