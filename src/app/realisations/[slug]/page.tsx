@@ -34,6 +34,14 @@ export default async function PageChantier({ params }: Params) {
   if (!c) notFound();
   const i = chantiers.findIndex((x) => x.slug === c.slug);
   const suivant = chantiers[(i + 1) % chantiers.length];
+  // Seules les informations réellement renseignées sont affichées.
+  const infos = (
+    [
+      ['Lieu', c.lieu],
+      ['Année', c.annee],
+      ['Durée', c.duree],
+    ] as const
+  ).filter(([, d]) => d);
 
   return (
     <article>
@@ -49,18 +57,16 @@ export default async function PageChantier({ params }: Params) {
           <h1 className="max-w-5xl font-display text-[clamp(2.6rem,7vw,6rem)] font-extrabold uppercase leading-[0.92] tracking-[-0.04em]">
             {c.titre}
           </h1>
-          <dl className="grid grid-cols-3 gap-6 border-y border-blanc/10 py-6 text-sm sm:max-w-2xl">
-            {[
-              ['Lieu', c.lieu],
-              ['Année', c.annee],
-              ['Durée', c.duree],
-            ].map(([t, d]) => (
-              <div key={t} className="flex flex-col gap-1">
-                <dt className="text-xs uppercase tracking-[0.14em] text-gris-fonce">{t}</dt>
-                <dd>{d}</dd>
-              </div>
-            ))}
-          </dl>
+          {infos.length > 0 && (
+            <dl className="grid grid-cols-3 gap-6 border-y border-blanc/10 py-6 text-sm sm:max-w-2xl">
+              {infos.map(([t, d]) => (
+                <div key={t} className="flex flex-col gap-1">
+                  <dt className="text-xs uppercase tracking-[0.14em] text-gris-fonce">{t}</dt>
+                  <dd>{d}</dd>
+                </div>
+              ))}
+            </dl>
+          )}
         </div>
         <Photo photo={c.couverture} priorite className="mt-12 h-[clamp(320px,60vw,720px)] border-x-0" sizes="100vw" />
       </header>
@@ -72,27 +78,31 @@ export default async function PageChantier({ params }: Params) {
             <p className="font-display text-[clamp(1.5rem,2.6vw,2rem)] font-semibold leading-snug">{c.resume}</p>
           </div>
           <div className="flex flex-col gap-10" data-reveal>
-            <div className="flex flex-col gap-4">
-              <h2 className={styles.etiquette}>Matériaux</h2>
-              <ul className="flex flex-wrap gap-2">
-                {c.materiaux.map((m) => (
-                  <li key={m} className="border border-acier px-3 py-1.5 text-sm">
-                    {m}
-                  </li>
-                ))}
-              </ul>
-            </div>
-            <div className="flex flex-col gap-4">
-              <h2 className={styles.etiquette}>Détails techniques</h2>
-              <dl className="flex flex-col">
-                {c.details.map((d) => (
-                  <div key={d.label} className="flex justify-between gap-6 border-t border-blanc/10 py-3 text-[15px]">
-                    <dt className="text-gris">{d.label}</dt>
-                    <dd className="text-right">{d.valeur}</dd>
-                  </div>
-                ))}
-              </dl>
-            </div>
+            {c.materiaux.length > 0 && (
+              <div className="flex flex-col gap-4">
+                <h2 className={styles.etiquette}>Matériaux</h2>
+                <ul className="flex flex-wrap gap-2">
+                  {c.materiaux.map((m) => (
+                    <li key={m} className="border border-acier px-3 py-1.5 text-sm">
+                      {m}
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            )}
+            {c.details.length > 0 && (
+              <div className="flex flex-col gap-4">
+                <h2 className={styles.etiquette}>Détails techniques</h2>
+                <dl className="flex flex-col">
+                  {c.details.map((d) => (
+                    <div key={d.label} className="flex justify-between gap-6 border-t border-blanc/10 py-3 text-[15px]">
+                      <dt className="text-gris">{d.label}</dt>
+                      <dd className="text-right">{d.valeur}</dd>
+                    </div>
+                  ))}
+                </dl>
+              </div>
+            )}
           </div>
         </Reveal>
       </section>

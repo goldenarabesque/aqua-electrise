@@ -63,9 +63,9 @@ export function Portfolio({ chantiers }: { chantiers: Chantier[] }) {
                 {c.demo && <BadgeDemo />}
               </span>
               <span className="font-display text-2xl font-bold group-hover:underline">{c.titre}</span>
-              <span className="text-sm text-gris-fonce">
-                {c.lieu} · {c.annee}
-              </span>
+              {(c.lieu || c.annee) && (
+                <span className="text-sm text-gris-fonce">{[c.lieu, c.annee].filter(Boolean).join(' · ')}</span>
+              )}
             </Link>
           </li>
         ))}

@@ -53,9 +53,6 @@ export default function Accueil() {
                 <dd>{entreprise.disponibilite}</dd>
               </div>
             </dl>
-            <p data-reveal className="max-w-xl text-[15px] leading-relaxed text-gris-fonce">
-              [À COMPLÉTER : histoire de l’entreprise, parcours, qualifications et assurances réellement détenues.]
-            </p>
           </div>
           <div data-reveal>
             <Photo photo={{ alt: 'Artisan Aqua Electrise au travail' }} className="min-h-[420px] lg:h-full" sizes="(min-width: 1024px) 45vw, 100vw" />

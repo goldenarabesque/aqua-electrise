@@ -11,7 +11,7 @@ export const metadata: Metadata = {
 export default function MentionsLegales() {
   const e = entreprise;
   return (
-    <PageLegale titre="Mentions légales" majLe="[DATE DE MISE EN LIGNE]">
+    <PageLegale titre="Mentions légales" majLe="29 novembre 2026">
       <section>
         <h2>Éditeur du site</h2>
         <p>
@@ -29,14 +29,6 @@ export default function MentionsLegales() {
       </section>
 
       <section>
-        <h2>Assurance professionnelle</h2>
-        <p>
-          Assurance responsabilité civile décennale : [NOM DE L’ASSUREUR], contrat n° [NUMÉRO], couverture géographique [ZONE]. Ces informations
-          doivent être fournies par l’entreprise ; aucune assurance n’est indiquée tant qu’elles ne sont pas renseignées.
-        </p>
-      </section>
-
-      <section>
         <h2>Hébergement</h2>
         <p>
           {e.hebergeur.nom}
@@ -45,11 +37,6 @@ export default function MentionsLegales() {
           <br />
           {e.hebergeur.contact}
         </p>
-      </section>
-
-      <section>
-        <h2>Conception</h2>
-        <p>Design, direction artistique et développement : [NOM DU CONCEPTEUR DU SITE].</p>
       </section>
 
       <section>
