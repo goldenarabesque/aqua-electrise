@@ -56,8 +56,8 @@ le projet, humain ou Claude, sache où on en est. **À lire avant de modifier le
 
 ## À faire
 
-1. **Horaires** : le site annonce « Dépannage 24h/24, 7j/7 », la fiche Google indique lundi–vendredi 8 h–17 h. À harmoniser
-   (`src/content/entreprise.ts`, champ `disponibilite`).
+1. ~~Horaires~~ : décision du client (29/11/2026) : le site affiche « Joignable 24h/24, 7j/7 » (`disponibilite`). Restent des mentions
+   « Dépannage 24h/24 » (slogan, hero, prestations, description) à aligner si besoin ; la fiche Google indique toujours lundi–vendredi 8 h–17 h.
 2. **Contenus réels** : photos de vrais chantiers (`public/chantiers/<slug>/` + `src/content/chantiers.ts`, passer `demo: false`),
    histoire de l'entreprise et qualifications (section « L'entreprise » de `src/app/page.tsx`), assurance décennale
    (mentions légales), zone d'intervention, logo d'origine en haute définition (SVG).
