@@ -2,6 +2,7 @@
 
 Site vitrine de **AQUA KOCAK ELECTRISE** (nom commercial *Aqua Electrise*), plombier et électricien à Annecy.
 Design, DA et charte : Hasan (web maker). Collaborateur : Ramo (`Ramoow`).
+**Lire d'abord `HISTORIQUE.md`** : décisions déjà prises, comptes utilisés, état actuel et liste des choses à faire.
 Mise en ligne : Netlify publie automatiquement **chaque push sur `main`** sur https://aqua-electrise.fr (2 à 4 min).
 
 ## Règles de travail (obligatoires)

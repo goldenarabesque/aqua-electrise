@@ -99,7 +99,8 @@ La route `POST /api/devis` :
 | Canal | Variables | Usage |
 | --- | --- | --- |
 | Supabase | `SUPABASE_URL`, `SUPABASE_SERVICE_ROLE_KEY`, `SUPABASE_BUCKET` | stockage sécurisé (exécuter `supabase/schema.sql` une fois) |
-| E-mail (Resend) | `RESEND_API_KEY`, `DEVIS_EMAIL_FROM`, `DEVIS_EMAIL_TO` | l'entreprise reçoit chaque demande avec les photos |
+| **Gmail** (utilisé) | `SMTP_UTILISATEUR`, `SMTP_MOT_DE_PASSE` (+ `DEVIS_EMAIL_TO` facultatif) | la demande part du Gmail de l'entreprise vers lui-même, avec les photos ; « Répondre » écrit au client |
+| E-mail (Resend) | `RESEND_API_KEY`, `DEVIS_EMAIL_FROM`, `DEVIS_EMAIL_TO` | alternative à Gmail |
 | Webhook | `DEVIS_WEBHOOK_URL` | notification Discord, Make, Zapier, n8n… |
 
 En développement, sans canal, les demandes sont enregistrées dans `.data/demandes/`.

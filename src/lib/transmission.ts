@@ -1,10 +1,12 @@
 import { libellesNature, type DemandeDevis } from './devis-schema';
 import type { FichierValide } from './fichiers';
+import { envoyerSmtp } from './smtp';
 
 /**
  * Transmission d'une demande de devis à l'entreprise.
  * Canaux (tous optionnels, cumulables) selon les variables d'environnement :
  *  - Supabase : enregistrement sécurisé + pièces jointes dans un stockage privé
+ *  - Gmail (SMTP) : e-mail à l'entreprise avec les pièces jointes, envoyé depuis son propre compte Gmail
  *  - Resend : e-mail à l'entreprise avec les pièces jointes
  *  - Webhook : notification (Discord, Make, Zapier, n8n…)
  *  - Stockage local (.data/demandes) : en développement, ou si DEVIS_STOCKAGE_LOCAL=1
@@ -96,12 +98,40 @@ async function envoyerEmail(d: DemandeDevis, reference: string, fichiers: Fichie
       from: env.DEVIS_EMAIL_FROM || 'Site Aqua Electrise <onboarding@resend.dev>',
       to: env.DEVIS_EMAIL_TO!.split(',').map((s) => s.trim()),
       reply_to: d.email || undefined,
-      subject: `${d.urgence === 'oui' ? '[URGENT] ' : ''}Demande de devis ${reference} — ${d.ville}`,
+      subject: sujetDemande(d, reference),
       text: resumeTexte(d, reference, fichiers),
       attachments: fichiers.map((f) => ({ filename: f.nom, content: Buffer.from(f.octets).toString('base64') })),
     }),
   });
   if (!r.ok) throw new Error(`Resend ${r.status}`);
+}
+
+function sujetDemande(d: DemandeDevis, reference: string): string {
+  return `${d.urgence === 'oui' ? '[URGENT] ' : ''}Demande de devis ${reference} — ${d.ville}`;
+}
+
+/** Envoi par Gmail : de l'adresse Gmail de l'entreprise vers elle-même (ou DEVIS_EMAIL_TO). */
+async function envoyerGmail(d: DemandeDevis, reference: string, fichiers: FichierValide[], env: Env) {
+  const utilisateur = env.SMTP_UTILISATEUR!.trim();
+  await envoyerSmtp(
+    {
+      hote: env.SMTP_HOTE || 'smtp.gmail.com',
+      port: Number(env.SMTP_PORT) || 465,
+      utilisateur,
+      // Google affiche le mot de passe d'application par groupes de 4 lettres : les espaces sont retirées
+      motDePasse: env.SMTP_MOT_DE_PASSE!.replace(/\s+/g, ''),
+      tls: env.SMTP_TLS !== '0',
+    },
+    {
+      de: utilisateur,
+      nomExpediteur: 'Site Aqua Electrise',
+      a: (env.DEVIS_EMAIL_TO || utilisateur).split(',').map((x) => x.trim()).filter(Boolean),
+      repondreA: d.email || undefined,
+      sujet: sujetDemande(d, reference),
+      texte: resumeTexte(d, reference, fichiers),
+      piecesJointes: fichiers.map((f) => ({ nom: f.nom, type: f.mime, octets: f.octets })),
+    },
+  );
 }
 
 async function envoyerWebhook(d: DemandeDevis, reference: string, fichiers: FichierValide[], env: Env) {
@@ -137,6 +167,7 @@ async function enregistrerLocalement(d: DemandeDevis, reference: string, fichier
 export function canauxConfigures(env: Env = process.env): string[] {
   const canaux: string[] = [];
   if (env.SUPABASE_URL && env.SUPABASE_SERVICE_ROLE_KEY) canaux.push('supabase');
+  if (env.SMTP_UTILISATEUR && env.SMTP_MOT_DE_PASSE) canaux.push('gmail');
   if (env.RESEND_API_KEY && env.DEVIS_EMAIL_TO) canaux.push('email');
   if (env.DEVIS_WEBHOOK_URL) canaux.push('webhook');
   if (env.DEVIS_STOCKAGE_LOCAL === '1' || (canaux.length === 0 && env.NODE_ENV !== 'production')) canaux.push('local');
@@ -155,6 +186,7 @@ export async function transmettreDemande(
   const reference = creerReference();
   const envois: Record<string, () => Promise<void>> = {
     supabase: () => envoyerSupabase(d, reference, fichiers, env),
+    gmail: () => envoyerGmail(d, reference, fichiers, env),
     email: () => envoyerEmail(d, reference, fichiers, env),
     webhook: () => envoyerWebhook(d, reference, fichiers, env),
     local: () => enregistrerLocalement(d, reference, fichiers, env),

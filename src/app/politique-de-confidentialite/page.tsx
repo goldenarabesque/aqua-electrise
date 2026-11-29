@@ -49,7 +49,7 @@ export default function PolitiqueConfidentialite() {
         <h2>Destinataires</h2>
         <p>
           Les données sont destinées à {e.nomCommercial} uniquement. Elles transitent par des prestataires techniques qui agissent pour notre
-          compte : l’hébergeur du site ({e.hebergeur.nom}) et [SERVICE D’ENVOI D’E-MAILS RETENU, par exemple Resend — à confirmer].
+          compte : l’hébergeur du site ({e.hebergeur.nom}) et la messagerie Gmail (Google), qui transmet les demandes à l’entreprise.
           Ces prestataires étant établis aux États-Unis, les transferts de données hors de l’Union européenne sont encadrés par les
           garanties prévues par le RGPD (notamment les clauses contractuelles types de la Commission européenne). Les données ne sont
           jamais vendues ni utilisées à des fins publicitaires.

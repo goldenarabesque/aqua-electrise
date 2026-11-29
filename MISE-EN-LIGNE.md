@@ -9,7 +9,7 @@
 | --- | --- | --- |
 | **Hasan** (web maker) | Partie 1 : met le code sur GitHub · Partie 2 : crée le site sur Netlify | 15 min |
 | **L'associé** (propriétaire du domaine) | Partie 3 : ajoute les lignes DNS chez OVH | 10 min |
-| Les deux | Partie 4 : e-mails des devis · Partie 5 : vérifications | 20 min |
+| Hasan + M. Kocak | Partie 4 : e-mails des devis (Gmail) · Partie 5 : vérifications | 15 min |
 
 > **Dépôt public, compte Netlify de Hasan.** Le dépôt `goldenarabesque/aqua-electrise` est **public** : sur l'offre gratuite
 > de Netlify, les envois de tous les collaborateurs (Hasan et Ramo) sont alors mis en ligne. Avec un dépôt privé, seuls les
@@ -81,27 +81,28 @@ domaines passent au vert et **le HTTPS (cadenas) est activé automatiquement**. 
 
 ---
 
-## Partie 4 — Recevoir les demandes de devis par e-mail
+## Partie 4 — Recevoir les demandes de devis par e-mail (Gmail)
 
 Sans canal configuré, le formulaire de devis répond « service indisponible » (pour ne jamais perdre une demande en silence).
-Le plus simple : **Resend** (offre gratuite), qui envoie chaque demande par e-mail avec les photos jointes.
+Le site envoie chaque demande **depuis le Gmail de l'entreprise vers lui-même** (kocak.electrique@gmail.com), photos jointes ;
+« Répondre » écrit directement au client.
 
-1. Créer un compte sur **resend.com** → **Domains → Add domain** → `aqua-electrise.fr` (région Europe).
-2. Resend affiche 2 à 4 lignes DNS (TXT et MX sur des sous-domaines du type `resend._domainkey` et `send`) :
-   **l'associé les ajoute dans la zone DNS OVH**, telles quelles, puis **Verify** dans Resend.
-3. Resend → **API Keys → Create API key** (droit « Sending access ») → copier la clé.
-4. Netlify → **Project configuration → Environment variables → Add a variable** :
+1. Sur le compte Google **kocak.electrique@gmail.com** : **myaccount.google.com → Sécurité → Validation en deux étapes** → l'activer
+   (obligatoire pour l'étape suivante).
+2. **myaccount.google.com/apppasswords** → nom : `Site Aqua Electrise` → **Créer** → Google affiche un code de **16 lettres**
+   (une seule fois : le copier). C'est un mot de passe réservé au site, révocable à tout moment, qui ne donne pas accès au compte.
+3. Netlify → **Project configuration → Environment variables → Add a variable** :
 
 | Variable | Valeur |
 | --- | --- |
-| `RESEND_API_KEY` | la clé copiée (secrète : ne jamais la mettre dans le code ni sur GitHub) |
-| `DEVIS_EMAIL_FROM` | `Site Aqua Electrise <devis@aqua-electrise.fr>` |
-| `DEVIS_EMAIL_TO` | l'adresse de l'entreprise qui doit recevoir les demandes |
-| `DEVIS_WEBHOOK_URL` | *(facultatif)* un webhook Discord pour être notifié sur le téléphone |
+| `SMTP_UTILISATEUR` | `kocak.electrique@gmail.com` |
+| `SMTP_MOT_DE_PASSE` | le code de 16 lettres (secret : jamais dans le code ni sur GitHub, le dépôt est public) |
+| `DEVIS_EMAIL_TO` | *(facultatif)* autres destinataires, séparés par des virgules |
 
-5. Netlify → **Deploys → Trigger deploy → Deploy project** pour prendre en compte les variables.
+4. Netlify → **Deploys / Versions → Trigger deploy** pour prendre en compte les variables.
+5. Faire une **demande de devis de test** sur le site avec une photo : elle doit arriver dans la boîte Gmail.
 
----
+Si le code est perdu ou compromis : le supprimer sur myaccount.google.com/apppasswords, en créer un nouveau, le remplacer dans Netlify.
 
 ## Partie 5 — Vérifications après la mise en ligne
 
@@ -129,7 +130,7 @@ Le plus simple : **Resend** (offre gratuite), qui envoie chaque demande par e-ma
 - **Netlify Free** : 0 €, usage commercial autorisé, quota mensuel. Si le quota était dépassé, le site serait mis en pause
   jusqu'au mois suivant, sans facturation surprise. Pour un site vitrine d'artisan, on en est très loin.
 - **Domaine OVH** : à renouveler chez OVH (échéance actuelle : 29/11/2029).
-- **Resend** : offre gratuite largement suffisante pour des demandes de devis.
+- **Gmail** : gratuit, environ 500 envois par jour, très largement suffisant pour des demandes de devis.
 - Pièces jointes : 5,5 Mo par demande sur Netlify ; les photos sont allégées automatiquement dans le navigateur.
 
 ## Plus tard : tout passer chez OVH ?
