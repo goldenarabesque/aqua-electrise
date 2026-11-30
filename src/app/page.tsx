@@ -23,7 +23,12 @@ const etapesMethode = [
 ];
 
 export default function Accueil() {
-  const apercu = chantiers.slice(0, 3);
+  // Aperçu des réalisations : 2 chantiers de plomberie et 2 d'électricité / éclairage, en alternance.
+  const eau = chantiers.filter((c) => c.categorie === 'plomberie').slice(0, 2);
+  const courant = chantiers.filter((c) => c.categorie !== 'plomberie').slice(0, 2);
+  const apercu = Array.from({ length: 2 }, (_, i) => [eau[i], courant[i]])
+    .flat()
+    .filter((c): c is (typeof chantiers)[number] => Boolean(c));
   // Le comparateur de l'accueil utilise un chantier réel avec photos avant/après ; à défaut, un chantier de démonstration.
   const comparaison = chantiers.find((c) => c.avant.src && c.apres.src) ?? chantiers.find((c) => c.demo);
 
@@ -110,11 +115,11 @@ export default function Accueil() {
               </Link>
             }
           />
-          <ul className="grid gap-x-6 gap-y-10 md:grid-cols-3">
+          <ul className="grid gap-x-6 gap-y-10 sm:grid-cols-2 lg:grid-cols-4">
             {apercu.map((c) => (
               <li key={c.slug} data-reveal>
                 <Link href={`/realisations/${c.slug}`} className="group flex flex-col gap-4">
-                  <Photo photo={c.couverture} className="aspect-[4/3] transition-opacity group-hover:opacity-85" sizes="(min-width: 768px) 33vw, 100vw" />
+                  <Photo photo={c.couverture} className="aspect-[4/3] transition-opacity group-hover:opacity-85" sizes="(min-width: 1024px) 25vw, (min-width: 640px) 50vw, 100vw" />
                   <span className="flex items-center gap-2">
                     <EtiquetteCategorie categorie={c.categorie} libelle={libellesCategories[c.categorie]} />
                     {c.demo && <BadgeDemo />}
