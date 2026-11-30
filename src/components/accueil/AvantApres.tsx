@@ -6,7 +6,7 @@ import { Photo } from '@/components/ui/Photo';
 import { cn } from '@/lib/styles';
 
 /** Comparateur avant / après : glisser la poignée (souris, doigt) ou utiliser le curseur clavier. */
-export function AvantApres({ avant, apres, className }: { avant: TypePhoto; apres: TypePhoto; className?: string }) {
+export function AvantApres({ avant, apres, className, portrait }: { avant: TypePhoto; apres: TypePhoto; className?: string; portrait?: boolean }) {
   const [pos, setPos] = useState(50);
   const zone = useRef<HTMLDivElement>(null);
   const glisse = useRef(false);
@@ -24,11 +24,14 @@ export function AvantApres({ avant, apres, className }: { avant: TypePhoto; apre
   };
 
   return (
-    <div className={cn('flex flex-col gap-5', className)}>
+    <div className={cn('flex flex-col gap-5', portrait && 'mx-auto w-full max-w-[560px]', className)}>
       <div
         ref={zone}
         data-theme="dark"
-        className="relative h-[clamp(320px,48vw,560px)] cursor-ew-resize touch-pan-y select-none overflow-hidden border border-blanc/10"
+        className={cn(
+          'relative cursor-ew-resize touch-pan-y select-none overflow-hidden border border-blanc/10',
+          portrait ? 'aspect-[3/4] w-full' : 'h-[clamp(320px,48vw,560px)]',
+        )}
         onPointerDown={debut}
         onPointerMove={(e) => glisse.current && deplacer(e.clientX)}
         onPointerUp={() => (glisse.current = false)}
