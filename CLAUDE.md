@@ -14,6 +14,9 @@ et **chaque mise en ligne coûte 15 crédits** sur les 300 du mois (voir « Cré
 > - revenir en urgence à une version précédente ;
 > - suivre les crédits.
 
+**Passation complète à Ramo** (le dépôt GitHub et Netlify passent à son nom) : suivre **`PASSATION.md`**, une étape à
+la fois, uniquement avec l'accord de Hasan et de Ramo.
+
 ## Règles de travail (obligatoires)
 
 - **Tout push sur `main` part en ligne.** Avant de pousser : `npm run typecheck` et `npm test` doivent passer,

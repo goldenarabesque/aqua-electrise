@@ -70,6 +70,8 @@ le projet, humain ou Claude, sache où on en est. **À lire avant de modifier le
    (à rajouter dans les mentions légales : assureur, n° de contrat, zone couverte), zone d'intervention, logo d'origine
    en haute définition (SVG).
 3. **Grille tarifaire** du simulateur (`src/content/tarifs.ts`, puis `validee: true`) : sans elle, le simulateur n'affiche aucun prix.
+4. **Passation complète à Ramo**, si un jour il reprend tout (dépôt GitHub et Netlify à son nom) : guide pas à pas
+   dans `PASSATION.md`.
 
 ## Comment travailler (rappel)
 
