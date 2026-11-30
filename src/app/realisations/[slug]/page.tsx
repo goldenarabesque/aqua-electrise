@@ -116,7 +116,7 @@ export default async function PageChantier({ params }: Params) {
             <h2 id="titre-comparaison" className={styles.titreMonumental}>
               Avant / après
             </h2>
-            <AvantApres avant={c.avant} apres={c.apres} />
+            <AvantApres avant={c.avant} apres={c.apres} portrait={c.avantApresPortrait} />
           </div>
         </section>
       )}

@@ -22,6 +22,8 @@ export type Chantier = {
   couverture: Photo;
   avant: Photo;
   apres: Photo;
+  /** Photos avant / après verticales : le comparateur s'affiche en format portrait. */
+  avantApresPortrait?: boolean;
   materiaux: string[];
   details: { label: string; valeur: string }[];
   galerie: Photo[];
@@ -155,6 +157,27 @@ export const chantiers: Chantier[] = [
     details: [],
     galerie: [
       { src: '/chantiers/renovation-tableau-electrique/tableau.jpg', alt: 'Tableau électrique rénové, vue de face, avec circuits repérés' },
+    ],
+  },
+  {
+    slug: 'mise-aux-normes-tableau-electrique',
+    demo: false,
+    titre: 'Mise aux normes d’un tableau électrique',
+    categorie: 'electricite',
+    lieu: '',
+    annee: '',
+    duree: '',
+    resume:
+      'Mise aux normes d’un tableau électrique : remplacement d’une installation ancienne et encombrée par un coffret neuf avec rangées de protections, dans le meuble existant.',
+    couverture: { src: '/chantiers/mise-aux-normes-tableau-electrique/apres.jpg', alt: 'Tableau électrique mis aux normes : coffret neuf avec rangées de protections dans son meuble en bois', focus: 'center 55%' },
+    avant: { src: '/chantiers/mise-aux-normes-tableau-electrique/avant.jpg', alt: 'Tableau électrique avant mise aux normes, câblage encombré dans son meuble en bois' },
+    apres: { src: '/chantiers/mise-aux-normes-tableau-electrique/apres.jpg', alt: 'Tableau électrique après mise aux normes : coffret neuf avec rangées de protections' },
+    avantApresPortrait: true,
+    materiaux: [],
+    details: [],
+    galerie: [
+      { src: '/chantiers/mise-aux-normes-tableau-electrique/apres.jpg', alt: 'Coffret électrique neuf après mise aux normes' },
+      { src: '/chantiers/mise-aux-normes-tableau-electrique/avant.jpg', alt: 'Tableau électrique avant mise aux normes' },
     ],
   },
   {

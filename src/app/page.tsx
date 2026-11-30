@@ -148,7 +148,7 @@ export default function Accueil() {
               }
             />
             <div data-reveal>
-              <AvantApres avant={comparaison.avant} apres={comparaison.apres} />
+              <AvantApres avant={comparaison.avant} apres={comparaison.apres} portrait={comparaison.avantApresPortrait} />
             </div>
           </Reveal>
         </section>
