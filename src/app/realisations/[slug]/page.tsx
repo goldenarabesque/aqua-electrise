@@ -34,6 +34,9 @@ export default async function PageChantier({ params }: Params) {
   if (!c) notFound();
   const i = chantiers.findIndex((x) => x.slug === c.slug);
   const suivant = chantiers[(i + 1) % chantiers.length];
+  // Un vrai chantier n'affiche que les photos fournies ; les cadres vides ne servent qu'aux chantiers de démonstration.
+  const aAvantApres = c.demo || Boolean(c.avant.src && c.apres.src);
+  const galerie = c.demo ? c.galerie : c.galerie.filter((p) => p.src);
   // Seules les informations réellement renseignées sont affichées.
   const infos = (
     [
@@ -107,23 +110,27 @@ export default async function PageChantier({ params }: Params) {
         </Reveal>
       </section>
 
-      <section className={styles.section} aria-labelledby="titre-comparaison">
-        <div className={cn(styles.conteneur, 'flex flex-col gap-8')}>
-          <h2 id="titre-comparaison" className={styles.titreMonumental}>
-            Avant / après
-          </h2>
-          <AvantApres avant={c.avant} apres={c.apres} />
-        </div>
-      </section>
+      {aAvantApres && (
+        <section className={styles.section} aria-labelledby="titre-comparaison">
+          <div className={cn(styles.conteneur, 'flex flex-col gap-8')}>
+            <h2 id="titre-comparaison" className={styles.titreMonumental}>
+              Avant / après
+            </h2>
+            <AvantApres avant={c.avant} apres={c.apres} />
+          </div>
+        </section>
+      )}
 
-      <section className={styles.section} aria-labelledby="titre-galerie">
-        <div className={cn(styles.conteneur, 'flex flex-col gap-8')}>
-          <h2 id="titre-galerie" className={styles.titreMonumental}>
-            Galerie
-          </h2>
-          <Galerie photos={c.galerie} />
-        </div>
-      </section>
+      {galerie.length > 0 && (
+        <section className={styles.section} aria-labelledby="titre-galerie">
+          <div className={cn(styles.conteneur, 'flex flex-col gap-8')}>
+            <h2 id="titre-galerie" className={styles.titreMonumental}>
+              Galerie
+            </h2>
+            <Galerie photos={galerie} />
+          </div>
+        </section>
+      )}
 
       <nav aria-label="Chantier suivant" className="border-t border-blanc/10">
         <Link href={`/realisations/${suivant.slug}`} className={cn(styles.conteneur, 'group flex items-center justify-between gap-6 py-16')}>

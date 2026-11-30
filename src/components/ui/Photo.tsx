@@ -18,7 +18,7 @@ export function Photo({ photo, className, sizes = '100vw', priorite, etiquette }
   if (photo.src) {
     return (
       <div className={cn('relative overflow-hidden bg-carbone', className)}>
-        <Image src={photo.src} alt={photo.alt} fill sizes={sizes} priority={priorite} className="object-cover" />
+        <Image src={photo.src} alt={photo.alt} fill sizes={sizes} priority={priorite} className="object-cover" style={photo.focus ? { objectPosition: photo.focus } : undefined} />
         {etiquette && <EtiquettePhoto texte={etiquette} />}
       </div>
     );
