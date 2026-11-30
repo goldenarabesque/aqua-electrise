@@ -1,3 +1,4 @@
+import Image from 'next/image';
 import Link from 'next/link';
 import { Hero } from '@/components/accueil/Hero';
 import { Construction } from '@/components/accueil/Construction';
@@ -46,7 +47,7 @@ export default function Accueil() {
               </div>
               <div className="flex flex-col gap-1">
                 <dt className="text-xs uppercase tracking-[0.14em] text-gris-fonce">Métiers</dt>
-                <dd>Plomberie · Électricité</dd>
+                <dd>Plomberie · Chauffage · Électricité</dd>
               </div>
               <div className="flex flex-col gap-1">
                 <dt className="text-xs uppercase tracking-[0.14em] text-gris-fonce">Disponibilité</dt>
@@ -55,7 +56,22 @@ export default function Accueil() {
             </dl>
           </div>
           <div data-reveal>
-            <Photo photo={{ alt: 'Artisan Aqua Electrise au travail' }} className="min-h-[420px] lg:h-full" sizes="(min-width: 1024px) 45vw, 100vw" />
+            <div
+              role="img"
+              data-theme="dark"
+              aria-label="Logo Aqua Electrise"
+              className="fond-beton-sombre relative flex min-h-[420px] items-center justify-center overflow-hidden border border-blanc/10 lg:h-full"
+            >
+              <div aria-hidden className="halo-logo absolute inset-0" />
+              <Image
+                src="/logo/logo-blanc.png"
+                alt=""
+                width={1173}
+                height={636}
+                sizes="(min-width: 1024px) 30vw, 70vw"
+                className="logo-vitrine relative h-auto w-[68%] max-w-[480px]"
+              />
+            </div>
           </div>
         </Reveal>
       </section>
