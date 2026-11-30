@@ -44,8 +44,8 @@ le projet, humain ou Claude, sache où on en est. **À lire avant de modifier le
   fondations, murs, réseau d'eau, réseau électrique, finitions (douche vitrée, sanitaires, cuisine, salon, chambre), nuit.
 - **Pièces jointes des devis** : photos allégées dans le navigateur (2000 px, JPEG), plafond 5,5 Mo par demande
   (Netlify limite une requête à 6 Mo).
-- **Ne rien inventer** : aucun avis, chiffre, certification, assurance ou chantier fictif. Les chantiers actuels sont des
-  **démos** (`demo: true`, badge « DÉMO », exclus du sitemap).
+- **Ne rien inventer** : aucun avis, chiffre, certification, assurance ou chantier fictif. Le portfolio ne contient que de
+  **vrais chantiers** avec photos (7 au 30/11/2026 : 3 en plomberie, 4 en électricité) ; les démos ont été supprimées.
 - **Aucun emplacement « à compléter » affiché** (retirés le 29/11/2026) : une information inconnue reste vide et n'est pas
   affichée (lieu, année, matériaux des chantiers, photos sans texte). Les sections « Assurance professionnelle » et
   « Conception » des mentions légales ont été retirées en attendant de vraies informations.
@@ -65,7 +65,7 @@ le projet, humain ou Claude, sache où on en est. **À lire avant de modifier le
 
 1. ~~Horaires~~ : décision du client (29/11/2026) : le site affiche « Joignable 24h/24, 7j/7 » (`disponibilite`). Restent des mentions
    « Dépannage 24h/24 » (slogan, hero, prestations, description) à aligner si besoin ; la fiche Google indique toujours lundi–vendredi 8 h–17 h.
-2. **Contenus réels** : photos de vrais chantiers (`public/chantiers/<slug>/` + `src/content/chantiers.ts`, passer `demo: false`),
+2. **Contenus réels** : lieu, année et durée des chantiers (champs masqués tant qu'ils sont vides) et nouvelles photos de chantiers (`public/chantiers/<slug>/` + `src/content/chantiers.ts`),
    histoire de l'entreprise et qualifications (section « L'entreprise » de `src/app/page.tsx`), assurance décennale
    (à rajouter dans les mentions légales : assureur, n° de contrat, zone couverte), zone d'intervention, logo d'origine
    en haute définition (SVG).

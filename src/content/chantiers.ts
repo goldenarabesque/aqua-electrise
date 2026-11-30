@@ -1,10 +1,9 @@
 /**
  * Portfolio des chantiers.
  *
- * ⚠️ Les entrées avec `demo: true` sont des chantiers de DÉMONSTRATION (non réels) : le site affiche un badge « DÉMO ».
- * Les chantiers réels portent `demo: false` (photos dans /public/chantiers/<slug>/).
+ * Seuls des chantiers réels, avec leurs photos (dans /public/chantiers/<slug>/), figurent ici : `demo: false`.
+ * (Un chantier de démonstration porterait `demo: true` et le badge « DÉMO ».)
  * Lieu, année, durée, matériaux et détails restent vides tant qu'ils ne sont pas connus : le site masque les champs vides.
- * Remplacer par les vrais chantiers (photos dans /public/chantiers/<slug>/) puis mettre `demo: false`.
  */
 export type CategorieChantier = 'plomberie' | 'electricite' | 'eclairage';
 
@@ -35,32 +34,6 @@ export const libellesCategories: Record<CategorieChantier, string> = {
 };
 
 const photo = (alt: string): Photo => ({ alt });
-
-function demo(
-  slug: string,
-  titre: string,
-  categorie: CategorieChantier,
-  resume: string,
-  materiaux: string[],
-  details: { label: string; valeur: string }[],
-): Chantier {
-  return {
-    slug,
-    demo: true,
-    titre,
-    categorie,
-    lieu: '',
-    annee: '',
-    duree: '',
-    resume,
-    couverture: photo(`${titre} — photo principale`),
-    avant: photo(`${titre} — avant travaux`),
-    apres: photo(`${titre} — après travaux`),
-    materiaux,
-    details,
-    galerie: [1, 2, 3, 4, 5].map((n) => photo(`${titre} — photo ${n}`)),
-  };
-}
 
 export const chantiers: Chantier[] = [
   {
@@ -125,50 +98,88 @@ export const chantiers: Chantier[] = [
       { src: '/chantiers/chauffe-eau-extraplat/face.jpg', alt: 'Chauffe-eau extra-plat vu de face, avec son raccordement en partie basse' },
     ],
   },
-  demo(
-    'remplacement-tableau-electrique',
-    'Remplacement de tableau électrique',
-    'electricite',
-    'Chantier de démonstration : remplacement d’un tableau ancien, ajout de protections différentielles et repérage des circuits.',
-    [],
-    [],
-  ),
-  demo(
-    'eclairage-exterieur',
-    'Éclairage extérieur',
-    'eclairage',
-    'Chantier de démonstration : mise en lumière d’une façade et d’une allée avec des luminaires LED.',
-    [],
-    [],
-  ),
-  demo(
-    'remplacement-chauffe-eau',
-    'Remplacement de chauffe-eau',
-    'plomberie',
-    'Chantier de démonstration : dépose de l’ancien ballon, pose et raccordement d’un nouveau chauffe-eau, mise en service.',
-    [],
-    [],
-  ),
-  demo(
-    'mise-aux-normes-appartement',
-    'Mise aux normes d’un appartement',
-    'electricite',
-    'Chantier de démonstration : diagnostic de l’existant puis mise en conformité complète de l’installation.',
-    [],
-    [
-      { label: 'Norme', valeur: 'NF C 15-100' },
+  {
+    slug: 'luminaire-facade',
+    demo: false,
+    titre: 'Luminaire équipé sur façade',
+    categorie: 'electricite',
+    lieu: '',
+    annee: '',
+    duree: '',
+    resume:
+      'Équipement d’une façade en projecteurs sur bras, installés sous la toiture pour éclairer l’enseigne et mettre en valeur le bâtiment de nuit.',
+    couverture: { src: '/chantiers/luminaire-facade/facade-projecteurs.jpg', alt: 'Façade de nuit éclairée par des projecteurs sur bras, au-dessus de l’enseigne' },
+    avant: photo('Luminaire équipé sur façade — avant travaux'),
+    apres: photo('Luminaire équipé sur façade — après travaux'),
+    materiaux: [],
+    details: [],
+    galerie: [
+      { src: '/chantiers/luminaire-facade/facade-projecteurs.jpg', alt: 'Projecteurs sur bras fixés sous la toiture, éclairant l’enseigne' },
+      { src: '/chantiers/luminaire-facade/enseigne-face.jpg', alt: 'Façade vue de face, de nuit, avec enseigne éclairée' },
     ],
-  ),
-  demo(
-    'raccordements-cuisine',
-    'Raccordements de cuisine',
-    'plomberie',
-    'Chantier de démonstration : alimentation et évacuation de l’évier, du lave-vaisselle et du lave-linge pour une cuisine neuve.',
-    [],
-    [
-      { label: 'Coordination', valeur: 'Plomberie et électricité sur le même chantier' },
+  },
+  {
+    slug: 'borne-irve',
+    demo: false,
+    titre: 'Mise en place borne IRVE',
+    categorie: 'electricite',
+    lieu: '',
+    annee: '',
+    duree: '',
+    resume:
+      'Installation d’une borne de recharge IRVE murale pour véhicule électrique, avec protection différentielle et raccordement électrique.',
+    couverture: { src: '/chantiers/borne-irve/borne-face.jpg', alt: 'Borne de recharge IRVE murale installée sur une façade', focus: 'center 65%' },
+    avant: photo('Mise en place borne IRVE — avant travaux'),
+    apres: photo('Mise en place borne IRVE — après travaux'),
+    materiaux: [],
+    details: [],
+    galerie: [
+      { src: '/chantiers/borne-irve/borne-face.jpg', alt: 'Borne de recharge IRVE posée et en service, voyant vert allumé' },
+      { src: '/chantiers/borne-irve/borne-cablage.jpg', alt: 'Intérieur de la borne IRVE : câblage et protection différentielle' },
     ],
-  ),
+  },
+  {
+    slug: 'renovation-tableau-electrique',
+    demo: false,
+    titre: 'Rénovation de tableau électrique',
+    categorie: 'electricite',
+    lieu: '',
+    annee: '',
+    duree: '',
+    resume:
+      'Rénovation d’un tableau électrique : trois rangées de protections avec interrupteurs différentiels, et circuits repérés par étiquettes (cuisine, plaque de cuisson, machine à laver, volets roulants, extérieur…).',
+    couverture: { src: '/chantiers/renovation-tableau-electrique/tableau.jpg', alt: 'Tableau électrique rénové : trois rangées de disjoncteurs avec circuits étiquetés', focus: 'center 30%' },
+    avant: photo('Rénovation de tableau électrique — avant travaux'),
+    apres: photo('Rénovation de tableau électrique — après travaux'),
+    materiaux: [],
+    details: [],
+    galerie: [
+      { src: '/chantiers/renovation-tableau-electrique/tableau.jpg', alt: 'Tableau électrique rénové, vue de face, avec circuits repérés' },
+    ],
+  },
+  {
+    slug: 'decorations',
+    demo: false,
+    titre: 'Décorations',
+    categorie: 'electricite',
+    lieu: '',
+    annee: '',
+    duree: '',
+    resume:
+      'Mise en place de luminaires décoratifs : spots orientables, suspensions, ampoules à filament, appliques et spots encastrés, dans des lieux variés (commerce, restaurant, habitation).',
+    couverture: { src: '/chantiers/decorations/spots-laiton.jpg', alt: 'Plafond équipé de spots orientables en laiton et de spots encastrés' },
+    avant: photo('Décorations — avant travaux'),
+    apres: photo('Décorations — après travaux'),
+    materiaux: [],
+    details: [],
+    galerie: [
+      { src: '/chantiers/decorations/spots-laiton.jpg', alt: 'Spots orientables en laiton et spots encastrés au plafond' },
+      { src: '/chantiers/decorations/suspensions-carton.jpg', alt: 'Trois grandes suspensions devant une baie vitrée avec vue sur la montagne' },
+      { src: '/chantiers/decorations/ampoules-filament.jpg', alt: 'Suspensions avec ampoules à filament apparentes' },
+      { src: '/chantiers/decorations/restaurant.jpg', alt: 'Salle de restaurant éclairée par des suspensions ajourées et des spots encastrés' },
+      { src: '/chantiers/decorations/applique-tableau.jpg', alt: 'Éclairage linéaire fixé au mur au-dessus d’un tableau' },
+    ],
+  },
 ];
 
 export function trouverChantier(slug: string): Chantier | undefined {
