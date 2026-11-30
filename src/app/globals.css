@@ -170,3 +170,15 @@ html.lenis body {
     scroll-behavior: auto !important;
   }
 }
+
+/* Logo mis en valeur sur fond béton : halo eau (bleu) à gauche, courant (jaune) à droite */
+.halo-logo {
+  background:
+    radial-gradient(ellipse 55% 60% at 32% 52%, rgb(5 50 177 / 0.55) 0%, rgb(5 50 177 / 0) 70%),
+    radial-gradient(ellipse 45% 50% at 70% 46%, rgb(255 196 0 / 0.16) 0%, rgb(255 196 0 / 0) 70%),
+    radial-gradient(ellipse 85% 85% at 50% 50%, rgb(7 9 15 / 0) 40%, rgb(7 9 15 / 0.75) 100%);
+}
+.logo-vitrine {
+  filter: drop-shadow(0 0 18px rgb(110 147 255 / 0.35)) drop-shadow(0 6px 22px rgb(0 0 0 / 0.55));
+  opacity: 0.96;
+}
