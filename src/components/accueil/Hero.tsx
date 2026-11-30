@@ -68,7 +68,7 @@ export function Hero() {
 
         <div className="flex flex-wrap items-end justify-between gap-7 border-t border-blanc/15 pt-7">
           <p data-apparait className="max-w-md text-[17px] leading-relaxed text-gris-clair">
-            Plombier et électricien à {entreprise.ville}. Neuf, rénovation, entretien, éclairage — et dépannage 24h/24.
+            Plombier, chauffagiste et électricien sur le bassin annécien et ses alentours. Neuf, rénovation, climatisation, bornes de recharge IRVE : des installations soignées, durables et aux normes — et un dépannage disponible 24h/24.
           </p>
           <a
             data-apparait
