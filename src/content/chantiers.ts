@@ -26,6 +26,8 @@ export type Chantier = {
   avantApresPortrait?: boolean;
   /** Les photos avant / après ne servent qu'au comparateur de l'accueil : la page du chantier ne l'affiche pas. */
   avantApresAccueilSeul?: boolean;
+  /** Chantier mis en avant dans l'aperçu « Chantiers » de la page d'accueil. */
+  accueil?: boolean;
   materiaux: string[];
   details: { label: string; valeur: string }[];
   galerie: Photo[];
@@ -43,6 +45,7 @@ export const chantiers: Chantier[] = [
   {
     slug: 'salle-de-bain-neuf',
     demo: false,
+    accueil: true,
     titre: 'Réalisations à neuf de salle de bain',
     categorie: 'plomberie',
     lieu: '',
@@ -65,6 +68,7 @@ export const chantiers: Chantier[] = [
   {
     slug: 'renovation-salle-de-bain',
     demo: false,
+    accueil: true,
     titre: 'Rénovation de salle de bain',
     categorie: 'plomberie',
     lieu: '',
@@ -125,6 +129,7 @@ export const chantiers: Chantier[] = [
   {
     slug: 'borne-irve',
     demo: false,
+    accueil: true,
     titre: 'Mise en place borne IRVE',
     categorie: 'electricite',
     lieu: '',
@@ -185,6 +190,7 @@ export const chantiers: Chantier[] = [
   {
     slug: 'decorations',
     demo: false,
+    accueil: true,
     titre: 'Décorations',
     categorie: 'electricite',
     lieu: '',

@@ -23,10 +23,11 @@ const etapesMethode = [
 ];
 
 export default function Accueil() {
-  // Aperçu des réalisations : 2 chantiers de plomberie et 2 d'électricité / éclairage, en alternance.
-  const eau = chantiers.filter((c) => c.categorie === 'plomberie').slice(0, 2);
-  const courant = chantiers.filter((c) => c.categorie !== 'plomberie').slice(0, 2);
-  const apercu = Array.from({ length: 2 }, (_, i) => [eau[i], courant[i]])
+  // Aperçu des réalisations : chantiers marqués `accueil` dans chantiers.ts, plomberie et électricité en alternance.
+  const mis = chantiers.filter((c) => c.accueil);
+  const eau = mis.filter((c) => c.categorie === 'plomberie');
+  const courant = mis.filter((c) => c.categorie !== 'plomberie');
+  const apercu = Array.from({ length: Math.max(eau.length, courant.length) }, (_, i) => [eau[i], courant[i]])
     .flat()
     .filter((c): c is (typeof chantiers)[number] => Boolean(c));
   // Le comparateur de l'accueil utilise un chantier réel avec photos avant/après ; à défaut, un chantier de démonstration.
