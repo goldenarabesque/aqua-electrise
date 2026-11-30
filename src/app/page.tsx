@@ -24,7 +24,8 @@ const etapesMethode = [
 
 export default function Accueil() {
   const apercu = chantiers.slice(0, 3);
-  const comparaison = chantiers[0];
+  // Le comparateur de l'accueil utilise un chantier réel avec photos avant/après ; à défaut, un chantier de démonstration.
+  const comparaison = chantiers.find((c) => c.avant.src && c.apres.src) ?? chantiers.find((c) => c.demo);
 
   return (
     <>
@@ -126,30 +127,32 @@ export default function Accueil() {
         </Reveal>
       </section>
 
-      <section aria-labelledby="titre-avant-apres" className={styles.section}>
-        <Reveal className={cn(styles.conteneur, 'flex flex-col gap-8')}>
-          <EnteteSection
-            id="titre-avant-apres"
-            numero="05"
-            etiquette="Avant / après"
-            titre={
-              <>
-                Avant.
-                <br />
-                Après.
-              </>
-            }
-            aside={
-              <p className="flex max-w-xs items-center gap-2 text-sm text-gris-fonce">
-                {comparaison.demo && <BadgeDemo />} {comparaison.titre}
-              </p>
-            }
-          />
-          <div data-reveal>
-            <AvantApres avant={comparaison.avant} apres={comparaison.apres} />
-          </div>
-        </Reveal>
-      </section>
+      {comparaison && (
+        <section aria-labelledby="titre-avant-apres" className={styles.section}>
+          <Reveal className={cn(styles.conteneur, 'flex flex-col gap-8')}>
+            <EnteteSection
+              id="titre-avant-apres"
+              numero="05"
+              etiquette="Avant / après"
+              titre={
+                <>
+                  Avant.
+                  <br />
+                  Après.
+                </>
+              }
+              aside={
+                <p className="flex max-w-xs items-center gap-2 text-sm text-gris-fonce">
+                  {comparaison.demo && <BadgeDemo />} {comparaison.titre}
+                </p>
+              }
+            />
+            <div data-reveal>
+              <AvantApres avant={comparaison.avant} apres={comparaison.apres} />
+            </div>
+          </Reveal>
+        </section>
+      )}
 
       <section id="methode" aria-labelledby="titre-methode" className={styles.section}>
         <Reveal className={cn(styles.conteneur, 'flex flex-col gap-12')}>
