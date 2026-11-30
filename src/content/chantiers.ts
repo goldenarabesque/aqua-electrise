@@ -24,6 +24,8 @@ export type Chantier = {
   apres: Photo;
   /** Photos avant / après verticales : le comparateur s'affiche en format portrait. */
   avantApresPortrait?: boolean;
+  /** Les photos avant / après ne servent qu'au comparateur de l'accueil : la page du chantier ne l'affiche pas. */
+  avantApresAccueilSeul?: boolean;
   materiaux: string[];
   details: { label: string; valeur: string }[];
   galerie: Photo[];
@@ -173,11 +175,11 @@ export const chantiers: Chantier[] = [
     avant: { src: '/chantiers/mise-aux-normes-tableau-electrique/avant.jpg', alt: 'Tableau électrique avant mise aux normes, câblage encombré dans son meuble en bois' },
     apres: { src: '/chantiers/mise-aux-normes-tableau-electrique/apres.jpg', alt: 'Tableau électrique après mise aux normes : coffret neuf avec rangées de protections' },
     avantApresPortrait: true,
+    avantApresAccueilSeul: true,
     materiaux: [],
     details: [],
     galerie: [
       { src: '/chantiers/mise-aux-normes-tableau-electrique/apres.jpg', alt: 'Coffret électrique neuf après mise aux normes' },
-      { src: '/chantiers/mise-aux-normes-tableau-electrique/avant.jpg', alt: 'Tableau électrique avant mise aux normes' },
     ],
   },
   {

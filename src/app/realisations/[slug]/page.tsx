@@ -35,7 +35,7 @@ export default async function PageChantier({ params }: Params) {
   const i = chantiers.findIndex((x) => x.slug === c.slug);
   const suivant = chantiers[(i + 1) % chantiers.length];
   // Un vrai chantier n'affiche que les photos fournies ; les cadres vides ne servent qu'aux chantiers de démonstration.
-  const aAvantApres = c.demo || Boolean(c.avant.src && c.apres.src);
+  const aAvantApres = c.demo || (Boolean(c.avant.src && c.apres.src) && !c.avantApresAccueilSeul);
   const galerie = c.demo ? c.galerie : c.galerie.filter((p) => p.src);
   // Seules les informations réellement renseignées sont affichées.
   const infos = (
