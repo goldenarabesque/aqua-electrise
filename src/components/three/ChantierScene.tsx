@@ -35,6 +35,34 @@ function Scene({ progression, etiquettes }: { progression: MutableRefObject<numb
     };
   }, [gl, scene]);
 
+  // Prépare d'avance tous les matériaux et toutes les textures, en tâche de fond quand la carte graphique le
+  // permet. Sans ça, chaque élément (murs, toit, salle de bain…) est préparé au moment où il apparaît, ce qui
+  // fait saccader le défilement au premier passage. Placé après l'environnement, dont dépendent les matériaux.
+  useEffect(() => {
+    try {
+      const caches: THREE.Object3D[] = [];
+      maison.groupe.traverse((o) => {
+        if (!o.visible) {
+          caches.push(o);
+          o.visible = true;
+        }
+      });
+      const preparation = gl.compileAsync(scene, camera);
+      caches.forEach((o) => (o.visible = false));
+      preparation.catch(() => undefined);
+
+      const textures = new Set<THREE.Texture>();
+      maison.groupe.traverse((o) => {
+        const materiau = (o as THREE.Mesh).material as THREE.Material | THREE.Material[] | undefined;
+        const liste = Array.isArray(materiau) ? materiau : materiau ? [materiau] : [];
+        liste.forEach((m) => Object.values(m).forEach((v) => v instanceof THREE.Texture && textures.add(v)));
+      });
+      textures.forEach((t) => gl.initTexture(t));
+    } catch {
+      // Simple optimisation : en cas d'échec, la scène prépare chaque élément à son apparition, comme avant.
+    }
+  }, [gl, scene, camera, maison]);
+
   const lisse = useRef(0);
   const cible = useRef(new THREE.Vector3());
   const cibleVoulue = useMemo(() => new THREE.Vector3(), []);
@@ -91,8 +119,9 @@ function Scene({ progression, etiquettes }: { progression: MutableRefObject<numb
 
 export default function ChantierScene({ progression, actif }: Props) {
   const etiquettes = useRef<(HTMLDivElement | null)[]>([]);
-  // Résolution adaptative : baisse automatiquement si l'appareil n'arrive pas à suivre
-  const [dpr, setDpr] = useState(1.5);
+  // Résolution adaptative : baisse automatiquement si l'appareil n'arrive pas à suivre.
+  // Sur téléphone et tablette, on part de la résolution la plus légère ; elle remonte si l'appareil suit.
+  const [dpr, setDpr] = useState(() => (window.matchMedia('(pointer: coarse)').matches ? 1 : 1.5));
 
   return (
     <div className="relative h-full w-full">

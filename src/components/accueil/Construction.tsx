@@ -36,8 +36,21 @@ export function Construction() {
   const progression = useRef(0);
   const [phase, setPhase] = useState(0);
   const [visible, setVisible] = useState(false);
+  // La 3D n'est construite qu'une fois l'animation d'ouverture terminée (ou dès que le visiteur arrive dans la
+  // section) : sa construction occupe le processeur et ferait saccader l'ouverture.
+  const [pret, setPret] = useState(false);
 
   useEffect(() => setMode(peutAfficher3D() ? '3d' : 'statique'), []);
+
+  useEffect(() => {
+    if (mode !== '3d') return;
+    const w = window as Window & { requestIdleCallback?: (f: () => void, o?: { timeout: number }) => number };
+    const minuterie = window.setTimeout(() => {
+      if (w.requestIdleCallback) w.requestIdleCallback(() => setPret(true), { timeout: 1500 });
+      else setPret(true);
+    }, 1800);
+    return () => window.clearTimeout(minuterie);
+  }, [mode]);
 
   useEffect(() => {
     if (mode !== '3d' || !section.current) return;
@@ -48,6 +61,7 @@ export function Construction() {
       end: 'bottom bottom',
       onUpdate: (self) => {
         progression.current = self.progress;
+        if (self.progress > 0) setPret(true);
         const p = Math.min(phases.length - 1, Math.floor(self.progress * phases.length));
         setPhase((avant) => (avant === p ? avant : p));
       },
@@ -80,7 +94,11 @@ export function Construction() {
     <section id="construction" data-theme="dark" ref={section} aria-labelledby="titre-construction" className="relative h-[700svh] bg-noir text-blanc">
       <div className="sticky top-0 h-[100svh] overflow-hidden">
         <div className="absolute inset-0">
-          <ChantierScene progression={progression} actif={visible} />
+          {pret ? (
+            <ChantierScene progression={progression} actif={visible} />
+          ) : (
+            <CoupeStatique phase={1} className="h-full w-full p-10 opacity-60" />
+          )}
         </div>
         <div className="pointer-events-none absolute inset-0 bg-gradient-to-r from-noir/90 via-noir/30 to-transparent" />
         <div className={cn(styles.conteneur, 'pointer-events-none relative flex h-full flex-col justify-between pb-8 pt-24')}>
