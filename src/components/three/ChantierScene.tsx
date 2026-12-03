@@ -72,7 +72,9 @@ function Scene({ progression, etiquettes }: { progression: MutableRefObject<numb
 
   useFrame((etat, dt) => {
     const delta = Math.min(dt, 0.1);
-    lisse.current += (progression.current - lisse.current) * (1 - Math.exp(-delta * 5));
+    // Le défilement est déjà amorti par Lenis : ici, un amorti très court suffit, sinon la maison
+    // traîne derrière la molette et continue de bouger une fois le défilement arrêté.
+    lisse.current += (progression.current - lisse.current) * (1 - Math.exp(-delta * 14));
     const p = lisse.current;
 
     maison.animer(p, etat.clock.elapsedTime);
@@ -84,7 +86,7 @@ function Scene({ progression, etiquettes }: { progression: MutableRefObject<numb
       cible.current.copy(cibleVoulue);
       premiereImage.current = false;
     } else {
-      const k = 1 - Math.exp(-delta * 3.5);
+      const k = 1 - Math.exp(-delta * 9);
       camera.position.lerp(posVoulue, k);
       cible.current.lerp(cibleVoulue, k);
     }
