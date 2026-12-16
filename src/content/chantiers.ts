@@ -209,6 +209,8 @@ export const chantiers: Chantier[] = [
       { src: '/chantiers/decorations/ampoules-filament.jpg', alt: 'Suspensions avec ampoules à filament apparentes' },
       { src: '/chantiers/decorations/restaurant.jpg', alt: 'Salle de restaurant éclairée par des suspensions ajourées et des spots encastrés' },
       { src: '/chantiers/decorations/applique-tableau.jpg', alt: 'Éclairage linéaire fixé au mur au-dessus d’un tableau' },
+      { src: '/chantiers/decorations/plafond-etoile-1.jpg', alt: 'Chambre avec plafond étoilé en fibres optiques et suspension orange', focus: 'center 25%' },
+      { src: '/chantiers/decorations/plafond-etoile-2.jpg', alt: 'Plafond étoilé en fibres optiques au-dessus d’une chambre, vue depuis l’entrée', focus: 'center 25%' },
     ],
   },
 ];
