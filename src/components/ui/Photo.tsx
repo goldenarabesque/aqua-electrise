@@ -8,17 +8,33 @@ type Props = {
   sizes?: string;
   priorite?: boolean;
   etiquette?: string;
+  /** Photo entière, sans recadrage (visionneuse). */
+  entiere?: boolean;
+  /** Avec `entiere` : comble les bords par un fond flou de la photo plutôt qu'un aplat. */
+  fondFlou?: boolean;
 };
 
 /**
  * Photo grand format. Tant qu'aucune image n'est fournie (`src` vide),
  * affiche un simple fond texturé, sans texte.
  */
-export function Photo({ photo, className, sizes = '100vw', priorite, etiquette }: Props) {
+export function Photo({ photo, className, sizes = '100vw', priorite, etiquette, entiere, fondFlou }: Props) {
   if (photo.src) {
     return (
-      <div className={cn('relative overflow-hidden bg-carbone', className)}>
-        <Image src={photo.src} alt={photo.alt} fill sizes={sizes} priority={priorite} className="object-cover" style={photo.focus ? { objectPosition: photo.focus } : undefined} />
+      <div className={cn('relative overflow-hidden', entiere && !fondFlou ? 'bg-transparent' : 'bg-carbone', className)}>
+        {entiere && fondFlou && (
+          <Image src={photo.src} alt="" aria-hidden fill sizes="64px" className="scale-125 object-cover opacity-60 blur-2xl" />
+        )}
+        <Image
+          src={photo.src}
+          alt={photo.alt}
+          fill
+          sizes={sizes}
+          priority={priorite}
+          quality={entiere && !fondFlou ? 90 : undefined}
+          className={entiere ? 'object-contain' : 'object-cover'}
+          style={!entiere && photo.focus ? { objectPosition: photo.focus } : undefined}
+        />
         {etiquette && <EtiquettePhoto texte={etiquette} />}
       </div>
     );

@@ -71,7 +71,7 @@ export default async function PageChantier({ params }: Params) {
             </dl>
           )}
         </div>
-        <Photo photo={c.couverture} priorite className="mt-12 h-[clamp(320px,60vw,720px)] border-x-0" sizes="100vw" />
+        <Photo photo={c.couverture} entiere fondFlou priorite className="mt-12 h-[clamp(320px,60vw,720px)] border-x-0" sizes="100vw" />
       </header>
 
       <section className={styles.section}>

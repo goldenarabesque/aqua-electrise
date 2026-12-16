@@ -55,6 +55,8 @@ export function Portfolio({ chantiers }: { chantiers: Chantier[] }) {
             <Link href={`/realisations/${c.slug}`} className="group flex flex-col gap-4">
               <Photo
                 photo={c.couverture}
+                entiere
+                fondFlou
                 className={cn('transition-opacity group-hover:opacity-85', i === 0 && filtre === 'tout' ? 'aspect-[16/9]' : 'aspect-[4/3]')}
                 sizes="(min-width: 1024px) 33vw, (min-width: 768px) 50vw, 100vw"
               />

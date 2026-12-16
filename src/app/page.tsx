@@ -120,7 +120,7 @@ export default function Accueil() {
             {apercu.map((c) => (
               <li key={c.slug} data-reveal>
                 <Link href={`/realisations/${c.slug}`} className="group flex flex-col gap-4">
-                  <Photo photo={c.couverture} className="aspect-[4/3] transition-opacity group-hover:opacity-85" sizes="(min-width: 1024px) 25vw, (min-width: 640px) 50vw, 100vw" />
+                  <Photo photo={c.couverture} entiere fondFlou className="aspect-[4/3] transition-opacity group-hover:opacity-85" sizes="(min-width: 1024px) 25vw, (min-width: 640px) 50vw, 100vw" />
                   <span className="flex items-center gap-2">
                     <EtiquetteCategorie categorie={c.categorie} libelle={libellesCategories[c.categorie]} />
                     {c.demo && <BadgeDemo />}
